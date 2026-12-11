@@ -1,0 +1,119 @@
+{
+  "run_id": "ev-017-r1-bz-128331",
+  "event_id": "ev-017",
+  "posting_id": "bz-128331",
+  "posting_title": "2027년 일본 도쿄 K-ITㆍAI DX시장 전략진출 수출컨소시엄 일본 도쿄 춘계 IT 전시회(IT Week Spring) 한국관 참가기업 모집 공고",
+  "profile_id": "business",
+  "decision": "act",
+  "policy_decision": "watch",
+  "agent_decision": "act",
+  "eligibility": "eligible",
+  "headline": "지금 준비하면 됩니다",
+  "reason": "소상공인 사업자 명의로 지원 자격이 확인되었으며, 일본 IT 전시회 참가는 사업 확장에 도움이 되는 기회입니다. 서류 준비를 시작합니다.",
+  "gates": [
+    {
+      "id": "deadline",
+      "label": "접수 기간",
+      "status": "pass",
+      "detail": "마감 2026-12-31 18:00 · D-20",
+      "evidence": "신청기간 2026-12-09 ~ 2026-12-31"
+    },
+    {
+      "id": "duplicate",
+      "label": "중복 게시",
+      "status": "pass",
+      "detail": "처음 보는 공고",
+      "evidence": ""
+    },
+    {
+      "id": "ledger",
+      "label": "처리 이력",
+      "status": "pass",
+      "detail": "처리 이력 없음",
+      "evidence": ""
+    },
+    {
+      "id": "region",
+      "label": "지역",
+      "status": "pass",
+      "detail": "지역 제한 없음",
+      "evidence": ""
+    },
+    {
+      "id": "fee",
+      "label": "참가비",
+      "status": "pass",
+      "detail": "0원",
+      "evidence": ""
+    },
+    {
+      "id": "onsite",
+      "label": "현장 참여",
+      "status": "pass",
+      "detail": "현장 참여 허용",
+      "evidence": ""
+    },
+    {
+      "id": "source",
+      "label": "원문 확보",
+      "status": "pass",
+      "detail": "공고 원문 저장됨",
+      "evidence": ""
+    }
+  ],
+  "citations": [
+    {
+      "quote": "중소기업기본법 제2조 및 시행령 제3조에 따른 중소기업",
+      "verified": true,
+      "note": "소상공인은 중소기업기본법 제2조 제2항에 따라 중소기업의 범위에 포함됩니다."
+    }
+  ],
+  "requirements": [
+    {
+      "axis": "entity",
+      "question": "중소기업기본법에 따른 중소기업인가?",
+      "quote": "중소기업기본법 제2조 및 시행령 제3조에 따른 중소기업",
+      "profile_fact": "소상공인(개인사업자)은 중소기업기본법상 중소기업에 해당함",
+      "satisfied": "true",
+      "note": "소상공인은 중소기업기본법 제2조 제2항에 따라 중소기업의 범위에 포함됩니다."
+    }
+  ],
+  "fit_score": 64,
+  "days_left": 20,
+  "artifacts": [
+    {
+      "kind": "checklist",
+      "title": "일본 IT Week Spring 참가 준비 체크리스트",
+      "body": "### 1. 제출 서류 체크리스트\n- [ ] **참가신청서 및 기업소개서**\n  - 근거: 공고 내 온라인 접수 필수 항목\n  - 주의: 1인 사업자로서의 기동성과 40여 종의 앱/게임 개발 역량을 강조할 것.\n- [ ] **사업자등록증명원**\n  - 근거: 중소기업기본법에 따른 중소기업 확인용\n- [ ] **수출 역량 증빙 자료**\n  - 근거: 수출컨소시엄 사업 특성상 해외 시장 진출 가능성 평가\n  - 준비: 출시한 앱/게임 40여 종의 글로벌 다운로드 수치(확인 필요), 전자책 8권의 해외 판매 현황(확인 필요).\n- [ ] **전시 품목 상세 설명서**\n  - 근거: IT Week Spring 전시 적합성 판단\n  - 준비: AI 기반 영상 제작 파이프라인 및 교육 콘텐츠 소개 자료.\n\n### 2. 주의사항\n- **자부담금 확보**: 부스 임차료 및 장치비의 30%는 자부담이므로 예산 계획 수립 필요.\n- **현장 대응**: 1인 사업자이므로 전시 기간(일본 도쿄) 동안의 운영 인력 및 통역 지원(50% 지원) 활용 계획 수립.\n- **마감 기한**: 2026년 12월 31일 18:00까지 온라인 접수 완료.",
+      "path": "data/runs/ev-017-r1-bz-128331/artifacts/checklist-일본-IT-Week-Spring-참가-준비-체크리스트.md"
+    },
+    {
+      "kind": "draft_application",
+      "title": "일본 IT Week Spring 참가 신청서 초안",
+      "body": "### [기업 소개 및 참가 목적]\n누리랩은 생성형 AI 기술을 활용하여 앱·게임 개발, 영상 콘텐츠 제작, IT 교육을 수행하는 1인 기술 기업입니다. 지난 2년간 플레이스토어에 40여 종의 앱과 게임을 직접 기획·개발·출시하며 시장 검증을 마쳤으며, AI 영상 제작 파이프라인을 통해 효율적인 콘텐츠 생산 체계를 구축했습니다. 이번 'IT Week Spring' 참가를 통해 당사의 AI 기반 콘텐츠 제작 솔루션을 일본 시장에 선보이고, 현지 파트너십을 발굴하여 글로벌 수출 판로를 개척하고자 합니다.\n\n### [전시 품목 및 차별성]\n1. **AI 기반 영상 제작 솔루션**: 역사·정보 쇼츠 채널 운영 노하우를 바탕으로 한 자동화 영상 제작 파이프라인.\n2. **생성형 AI 활용 교육 콘텐츠**: 전자책 8권 출간 및 온·오프라인 강의 경력을 집약한 실무형 AI 교육 커리큘럼.\n3. **글로벌 타겟 앱·게임 포트폴리오**: 40여 종의 앱·게임 개발 경험을 통한 현지화 및 기술 지원 역량.\n\n### [기대 효과 및 향후 계획]\n일본은 DX(디지털 전환) 수요가 급증하는 시장으로, 당사의 AI 솔루션이 현지 중소기업의 생산성 향상에 기여할 수 있다고 판단합니다. 전시회 기간 중 현지 바이어와의 1:1 상담을 통해 실질적인 계약을 추진하고, 전시 이후에는 3단계 후속 수출 컨설팅을 활용하여 일본 내 안정적인 비즈니스 네트워크를 구축하겠습니다. 1인 사업자의 기동성을 살려 현지 요구사항에 즉각 대응하는 유연한 파트너십을 제공할 것입니다.\n\n*확인 필요: 최근 1년간의 해외 매출 실적 또는 글로벌 앱 다운로드 수치 등 구체적인 수출 역량 지표를 추가 기재할 것.*",
+      "path": "data/runs/ev-017-r1-bz-128331/artifacts/draft_application-일본-IT-Week-Spring-참가-신청서-초안.md"
+    },
+    {
+      "kind": "calendar_block",
+      "title": "달력 초안",
+      "body": "# 달력에 넣을 일정\n\n- 제목: [지원] 2027년 일본 도쿄 K-ITㆍAI DX시장 전략진출 수출컨소시엄 일본 도쿄 춘계 IT 전시회(IT Week Spring) 한국관 참가기업 모집 공고\n- 마감: 2026-12-31 18:00\n- 준비 시작: 2026-12-28 (마감 3일 전)\n- 접수: 기업마당(bizinfo.go.kr) · https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128331\n- 문의: 한국디지털컨버전스협회 02-2658-0958\n",
+      "path": "data/runs/ev-017-r1-bz-128331/artifacts/calendar-block.md"
+    }
+  ],
+  "approval": {
+    "required": false,
+    "tool": "",
+    "status": "none",
+    "decided_at": null,
+    "reason": ""
+  },
+  "llm_calls": 16,
+  "model": "gemini-3.1-flash-lite",
+  "trace_steps": 62,
+  "agent_note": "지원 자격 확인 완료 / 소상공인 자격으로 지원 가능 / 서류 준비 체크리스트와 신청서 초안을 저장했습니다.\n\n이번 공고는 일본 IT 전시회 참가 지원 사업으로, 귀하의 AI·앱 개발 역량을 활용해 수출을 추진하기에 적합합니다. 저장된 체크리스트를 확인하시고, 자부담금(30%) 예산을 고려하여 신청을 준비해 주세요.",
+  "warnings": [],
+  "elapsed_s": 97.3,
+  "simulated": false,
+  "change": {},
+  "parent_event": ""
+}

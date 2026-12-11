@@ -1,0 +1,85 @@
+{
+  "run_id": "ev-003",
+  "event_id": "ev-003",
+  "posting_id": "wv-111628",
+  "posting_title": "2026 조달청 AI 게임·콘텐츠 공모전",
+  "profile_id": "person",
+  "decision": "silent",
+  "policy_decision": "",
+  "agent_decision": "",
+  "eligibility": "ineligible",
+  "headline": "개입하지 않음",
+  "reason": "접수 기간: 마감 2026-11-22 23:59 · 마감 19일 경과",
+  "gates": [
+    {
+      "id": "deadline",
+      "label": "접수 기간",
+      "status": "fail",
+      "detail": "마감 2026-11-22 23:59 · 마감 19일 경과",
+      "evidence": "신청기간 2026-10-12 ~ 2026-11-22"
+    },
+    {
+      "id": "duplicate",
+      "label": "중복 게시",
+      "status": "pass",
+      "detail": "처음 보는 공고",
+      "evidence": ""
+    },
+    {
+      "id": "ledger",
+      "label": "처리 이력",
+      "status": "pass",
+      "detail": "처리 이력 없음",
+      "evidence": ""
+    },
+    {
+      "id": "region",
+      "label": "지역",
+      "status": "pass",
+      "detail": "지역 제한 없음",
+      "evidence": ""
+    },
+    {
+      "id": "fee",
+      "label": "참가비",
+      "status": "pass",
+      "detail": "0원",
+      "evidence": ""
+    },
+    {
+      "id": "onsite",
+      "label": "현장 참여",
+      "status": "pass",
+      "detail": "현장 참여 불필요",
+      "evidence": ""
+    },
+    {
+      "id": "source",
+      "label": "원문 확보",
+      "status": "pass",
+      "detail": "공고 원문 저장됨",
+      "evidence": ""
+    }
+  ],
+  "citations": [],
+  "requirements": [],
+  "fit_score": 0,
+  "days_left": -19,
+  "artifacts": [],
+  "approval": {
+    "required": false,
+    "tool": "",
+    "status": "none",
+    "decided_at": null,
+    "reason": ""
+  },
+  "llm_calls": 0,
+  "model": "",
+  "trace_steps": 0,
+  "agent_note": "",
+  "warnings": [],
+  "elapsed_s": 0.0,
+  "simulated": false,
+  "change": {},
+  "parent_event": ""
+}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}원문 · {{ posting.title }}{% endblock %}
+{% block body %}
+<header class="topbar">
+  <div>
+    <h1>공고 원문</h1>
+    <p class="sub">{{ posting.title }} · {{ posting.portal }}</p>
+  </div>
+  <div class="actions"><a class="btn ghost" href="/">← 인박스</a></div>
+</header>
+<div class="panel" style="padding:22px 24px;max-width:920px">
+  <div class="meta-grid">
+    <div><div class="k">주최</div><div class="v">{{ posting.host }}</div></div>
+    <div><div class="k">접수</div><div class="v">{{ posting.apply_start }} ~ {{ posting.apply_end }}</div></div>
+    <div><div class="k">참가비</div><div class="v">{{ '{:,}'.format(posting.entry_fee_krw) }}원</div></div>
+    <div><div class="k">현장 참여</div><div class="v">{{ '필요' if posting.onsite_required else '불필요' }}</div></div>
+  </div>
+  <div class="section-title">수집한 원문 ({{ posting.portal }})</div>
+  <div class="quote" style="white-space:pre-wrap;font-size:13px;line-height:1.7">{{ posting.raw_text }}</div>
+  <div class="foot"><span>{{ posting.url }}</span><a href="{{ posting.url }}" target="_blank" rel="noreferrer">원문 열기 →</a></div>
+</div>
+{% endblock %}

@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+{% block body %}
+<header class="topbar">
+  <div>
+    <h1>오늘의 판단</h1>
+    <p class="sub">{{ today }} · 사서함 이벤트 {{ stats.total }}건 처리 · LLM 호출 {{ stats.calls }}회</p>
+  </div>
+  <div class="actions">
+    <span class="chip">모델 {{ current.model or 'gemini-3.5-flash-lite' }}</span>
+    <button class="btn ghost">프로필 바꾸기</button>
+    <button class="btn primary">새 이벤트 처리</button>
+  </div>
+</header>
+
+<section class="kpis">
+  <div class="kpi accent">
+    <div class="label">지금 준비할 것</div>
+    <div class="value">{{ stats.act }}<small>건</small></div>
+    <div class="sub">관찰 중 {{ stats.watch }}건</div>
+  </div>
+  <div class="kpi">
+    <div class="label">확인 필요</div>
+    <div class="value">{{ stats.hold }}<small>건</small></div>
+    <div class="sub">사용자에게 한 가지만 묻습니다</div>
+  </div>
+  <div class="kpi">
+    <div class="label">조용히 넘긴 것</div>
+    <div class="value">{{ stats.silent }}<small>건</small></div>
+    <div class="sub">그중 {{ stats.silent_free }}건은 모델 호출 없이</div>
+  </div>
+  <div class="kpi">
+    <div class="label">승인 대기</div>
+    <div class="value">{{ stats.pending }}<small>건</small></div>
+    <div class="sub">외부 발송은 승인 뒤에</div>
+  </div>
+</section>
+
+<section class="board">
+  <div class="panel">
+    <div class="list-head">
+      <span class="t">사서함</span>
+      <div class="filters">
+        <a class="{{ 'on' if filter == 'all' }}" href="/?f=all">전체</a>
+        <a class="{{ 'on' if filter == 'act' }}" href="/?f=act">개입</a>
+        <a class="{{ 'on' if filter == 'hold' }}" href="/?f=hold">확인</a>
+        <a class="{{ 'on' if filter == 'silent' }}" href="/?f=silent">침묵</a>
+      </div>
+    </div>
+    <div class="rows">
+      {% for run in runs %}
+        {% if filter == 'all' or run.decision == filter %}
+        <a class="row {{ 'on' if run.run_id == current.run_id }}" href="/d/{{ run.run_id }}">
+          <span class="badge {{ run.dclass }}">{{ run.label }}</span>
+          <div class="row-main">
+            <div class="row-title">{{ run.posting_title or run.headline }}</div>
+            <div class="row-meta">
+              <span>{{ run.portal }}</span>
+              <span>·</span>
+              <span>{{ run.ddday }}</span>
+              {% if run.change %}<span>·</span><span>마감 변경</span>{% endif %}
+              {% if run.dup_note %}<span>·</span><span>{{ run.dup_note }}</span>{% endif %}
+              {% if run.simulated %}<span>·</span><span>시뮬레이션</span>{% endif %}
+            </div>
+          </div>
+          {% if run.elig_label %}<span class="badge {{ run.elig_class }}">{{ run.elig_label }}</span>{% endif %}
+        </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <article class="panel">
+    <div class="detail">
+      <div class="detail-head">
+        <div>
+          <h2 class="detail-title">{{ current.posting_title }}</h2>
+          <div class="detail-origin">
+            {{ current.host }} · {{ current.portal }} · {{ current.event_source }}
+            {% if current.profile_label %}<span class="badge b-neutral" style="margin-left:6px">프로필 {{ current.profile_label }}</span>{% endif %}
+            {% if current.simulated %}<span class="badge b-neutral" style="margin-left:6px">시뮬레이션 이벤트</span>{% endif %}
+          </div>
+        </div>
+        <div class="detail-badges">
+          <span class="badge {{ current.dclass }}">{{ current.label }}</span>
+          {% if current.elig_label %}<span class="badge {{ current.elig_class }}">{{ current.elig_label }}</span>{% endif %}
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div><div class="k">마감</div><div class="v">{{ current.apply_end }} {{ current.apply_end_time }}</div></div>
+        <div><div class="k">남은 기간</div><div class="v">{{ current.ddday or '—' }}</div></div>
+        <div><div class="k">적합도</div><div class="v">{{ current.fit_score ~ ' / 100' if current.fit_score else '—' }}</div></div>
+        <div><div class="k">근거 검증</div><div class="v">{{ (current.quote_ok ~ ' / ' ~ current.quote_all) if current.quote_all else '—' }}</div></div>
+      </div>
+      {% if current.parent_event %}
+      <div class="reason" style="margin-bottom:4px">
+        사용자 지시로 이어서 처리한 기록입니다. 아래는 승인 게이트에 걸린 실제 발송 시도입니다.
+      </div>
+      {% endif %}
+
+      <div class="section-title">왜 이렇게 판단했나</div>
+      <div class="reason {{ 'hush' if current.decision == 'silent' }}">
+        {{ current.reason }}
+        {% if current.change %}
+        <div style="margin-top:8px;font-size:12.5px;color:var(--warn)">
+          마감 변경 감지 · {{ current.change['from'] }} → {{ current.change['to'] }}
+        </div>
+        {% endif %}
+      </div>
+
+      {% if current.requirements %}
+      <div class="section-title">자격 요건 대조</div>
+      <table class="req">
+        <thead><tr><th style="width:88px">축</th><th>요건</th><th style="width:64px">판정</th><th style="width:34%">원문 근거</th></tr></thead>
+        <tbody>
+        {% for req in current.requirements %}
+          <tr>
+            <td><span class="badge b-neutral">{{ req.axis }}</span></td>
+            <td class="q">{{ req.question }}</td>
+            <td>
+              {% if req.satisfied == 'true' %}<span class="badge b-ok">충족</span>
+              {% elif req.satisfied == 'false' %}<span class="badge b-no">미달</span>
+              {% else %}<span class="badge b-hold">미확인</span>{% endif %}
+            </td>
+            <td style="color:var(--ink-3);font-size:11.7px">“{{ req.quote }}”</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+
+      {% if current.citations %}
+      <div class="section-title">인용 검증 (원문 대조)</div>
+      {% for cite in current.citations %}
+      <div class="quote">
+        “{{ cite.quote }}”
+        <span class="src">
+          {% if cite.verified %}<span class="check">✓</span> 원문에서 확인됨{% else %}원문에서 확인되지 않음{% endif %}
+          {% if cite.note %} · {{ cite.note }}{% endif %}
+        </span>
+      </div>
+      {% endfor %}
+      {% endif %}
+
+      {% if current.gates %}
+      <div class="section-title">통과한 관문</div>
+      <div class="gates">
+        {% for gate in current.gates %}
+        <span class="gate {{ gate.status }}">{{ gate.label }} · {{ gate.glabel }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if current.artifacts %}
+      <div class="section-title">바로 쓸 수 있는 결과물</div>
+      <div class="artifacts">
+        {% for art in current.artifacts %}
+        <div class="artifact">
+          <div class="a-kind">{{ art.kind }}</div>
+          <div class="a-title">{{ art.title }}</div>
+          <pre>{{ art.preview }}</pre>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if current.approval.status == 'pending' %}
+      <div class="approval">
+        <div class="t">승인이 필요합니다 · 외부 발송</div>
+        <div class="d">{{ current.pending_email.to if current.pending_email else '' }} 로 보낼 메일 초안입니다. 보내기 전에 확인해 주세요.</div>
+        {% if current.pending_email %}
+        <div class="mail-body">제목: {{ current.pending_email.subject }}
+{{ current.pending_email.body }}</div>
+        {% endif %}
+        <div class="btns">
+          <button class="btn primary" onclick="decide('approve')">승인하고 보내기</button>
+          <button class="btn danger" onclick="decide('reject')">거절</button>
+        </div>
+      </div>
+      {% elif current.approval.status in ['approved', 'rejected'] %}
+      <div class="approval" style="border-color:var(--line);background:#fbfbfc">
+        <div class="t">{{ '승인 후 발송됨' if current.approval.status == 'approved' else '사용자가 거절함' }}</div>
+        <div class="d">{{ current.approval.reason or '기록에 남았습니다.' }}</div>
+      </div>
+      {% endif %}
+
+      {% if current.warnings %}
+      <div class="warnbox">
+        {% for w in current.warnings %}· {{ w }}<br>{% endfor %}
+      </div>
+      {% endif %}
+
+      <div class="foot">
+        <span>
+          실행 기록 {{ current.trace_steps }}단계 · 모델 호출 {{ current.llm_calls }}회{% if current.elapsed_s %} · {{ current.elapsed_s }}초{% endif %}
+          {% if current.policy_decision %}· 규칙 판단 {{ current.policy_decision }} / 에이전트 판단 {{ current.agent_decision or '—' }}{% endif %}
+        </span>
+        <a href="/trace/{{ current.run_id }}">추적 열기 →</a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<script>
+async function decide(action) {
+  const reason = action === 'reject' ? prompt('거절 사유를 남겨 주세요', '메일은 내가 직접 보낼게.') : '';
+  if (action === 'reject' && reason === null) return;
+  const res = await fetch('/api/decide', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({run_key: '{{ current.run_id }}', action, reason})
+  });
+  const data = await res.json();
+  alert(data.ok ? '반영했습니다.' : ('실패: ' + (data.error || '')));
+  location.reload();
+}
+</script>
+{% endblock %}

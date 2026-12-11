@@ -1,0 +1,85 @@
+{
+  "run_id": "ev-006",
+  "event_id": "ev-006",
+  "posting_id": "bz-128331",
+  "posting_title": "2027년 일본 도쿄 K-ITㆍAI DX시장 전략진출 수출컨소시엄 일본 도쿄 춘계 IT 전시회(IT Week Spring) 한국관 참가기업 모집 공고",
+  "profile_id": "person",
+  "decision": "silent",
+  "policy_decision": "",
+  "agent_decision": "",
+  "eligibility": "ineligible",
+  "headline": "개입하지 않음",
+  "reason": "현장 참여: 현장 참여·방문 접수 필요 · 이 프로필은 온라인만",
+  "gates": [
+    {
+      "id": "deadline",
+      "label": "접수 기간",
+      "status": "pass",
+      "detail": "마감 2026-12-31 18:00 · D-20",
+      "evidence": "신청기간 2026-12-09 ~ 2026-12-31"
+    },
+    {
+      "id": "duplicate",
+      "label": "중복 게시",
+      "status": "pass",
+      "detail": "처음 보는 공고",
+      "evidence": ""
+    },
+    {
+      "id": "ledger",
+      "label": "처리 이력",
+      "status": "pass",
+      "detail": "처리 이력 없음",
+      "evidence": ""
+    },
+    {
+      "id": "region",
+      "label": "지역",
+      "status": "pass",
+      "detail": "지역 제한 없음",
+      "evidence": ""
+    },
+    {
+      "id": "fee",
+      "label": "참가비",
+      "status": "pass",
+      "detail": "0원",
+      "evidence": ""
+    },
+    {
+      "id": "onsite",
+      "label": "현장 참여",
+      "status": "fail",
+      "detail": "현장 참여·방문 접수 필요 · 이 프로필은 온라인만",
+      "evidence": "프로필 제약: 온라인으로 끝나는 사업만"
+    },
+    {
+      "id": "source",
+      "label": "원문 확보",
+      "status": "pass",
+      "detail": "공고 원문 저장됨",
+      "evidence": ""
+    }
+  ],
+  "citations": [],
+  "requirements": [],
+  "fit_score": 0,
+  "days_left": 20,
+  "artifacts": [],
+  "approval": {
+    "required": false,
+    "tool": "",
+    "status": "none",
+    "decided_at": null,
+    "reason": ""
+  },
+  "llm_calls": 0,
+  "model": "",
+  "trace_steps": 0,
+  "agent_note": "",
+  "warnings": [],
+  "elapsed_s": 0.0,
+  "simulated": false,
+  "change": {},
+  "parent_event": ""
+}

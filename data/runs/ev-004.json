@@ -1,0 +1,100 @@
+{
+  "run_id": "ev-004",
+  "event_id": "ev-004",
+  "posting_id": "bz-128336",
+  "posting_title": "2027년 희망리턴패키지 재기사업화(재창업) 홈플러스 피해 소상공인 지원 모집 공고",
+  "profile_id": "person",
+  "decision": "silent",
+  "policy_decision": "silent",
+  "agent_decision": "silent",
+  "eligibility": "ineligible",
+  "headline": "개입하지 않음",
+  "reason": "홈플러스 입점 이력이 없어 자격요건에 부합하지 않으므로 조용히 넘깁니다.",
+  "gates": [
+    {
+      "id": "deadline",
+      "label": "접수 기간",
+      "status": "pass",
+      "detail": "마감 2026-12-23 23:59 · D-12",
+      "evidence": "신청기간 2026-12-09 ~ 2026-12-23"
+    },
+    {
+      "id": "duplicate",
+      "label": "중복 게시",
+      "status": "pass",
+      "detail": "처음 보는 공고",
+      "evidence": ""
+    },
+    {
+      "id": "ledger",
+      "label": "처리 이력",
+      "status": "pass",
+      "detail": "처리 이력 없음",
+      "evidence": ""
+    },
+    {
+      "id": "region",
+      "label": "지역",
+      "status": "pass",
+      "detail": "지역 제한 없음",
+      "evidence": ""
+    },
+    {
+      "id": "fee",
+      "label": "참가비",
+      "status": "pass",
+      "detail": "0원",
+      "evidence": ""
+    },
+    {
+      "id": "onsite",
+      "label": "현장 참여",
+      "status": "pass",
+      "detail": "현장 참여 불필요",
+      "evidence": ""
+    },
+    {
+      "id": "source",
+      "label": "원문 확보",
+      "status": "pass",
+      "detail": "공고 원문 저장됨",
+      "evidence": ""
+    }
+  ],
+  "citations": [
+    {
+      "quote": "홈플러스 기업회생절차 개시(‘25.3.4.) 이후 폐업한 홈플러스 입점 소상공인",
+      "verified": true,
+      "note": "프로필 exclusions에 '홈플러스 입점 이력 없음'이 명시되어 있어 지원 대상 요건을 충족하지 않습니다."
+    }
+  ],
+  "requirements": [
+    {
+      "axis": "entity",
+      "question": "홈플러스 입점 소상공인인가?",
+      "quote": "홈플러스 기업회생절차 개시(‘25.3.4.) 이후 폐업한 홈플러스 입점 소상공인",
+      "profile_fact": "exclusions에 홈플러스 입점 이력 없음",
+      "satisfied": "false",
+      "note": "프로필 exclusions에 '홈플러스 입점 이력 없음'이 명시되어 있어 지원 대상 요건을 충족하지 않습니다."
+    }
+  ],
+  "fit_score": 44,
+  "days_left": 12,
+  "artifacts": [],
+  "approval": {
+    "required": false,
+    "tool": "",
+    "status": "none",
+    "decided_at": null,
+    "reason": ""
+  },
+  "llm_calls": 8,
+  "model": "gemini-3.5-flash-lite",
+  "trace_steps": 38,
+  "agent_note": "결정: silent\n이유: 홈플러스 입점 이력이 없어 해당 사업의 지원 자격요건을 충족하지 않습니다.\n다음 단계: 없음",
+  "warnings": [],
+  "elapsed_s": 26.3,
+  "simulated": false,
+  "change": {},
+  "parent_event": ""
+}

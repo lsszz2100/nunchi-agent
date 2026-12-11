@@ -1,0 +1,85 @@
+{
+  "run_id": "ev-015",
+  "event_id": "ev-015",
+  "posting_id": "ks-101228",
+  "posting_title": "2026 SVC Seoul 멤버십(확장형) 모집공고",
+  "profile_id": "person",
+  "decision": "silent",
+  "policy_decision": "",
+  "agent_decision": "",
+  "eligibility": null,
+  "headline": "개입하지 않음",
+  "reason": "지역: 공고 지역 서울특별시 · 프로필 인천광역시 — 대상 지역이 아님",
+  "gates": [
+    {
+      "id": "deadline",
+      "label": "접수 기간",
+      "status": "pass",
+      "detail": "마감 2026-12-11 18:00 · D-0",
+      "evidence": "신청기간 2026-11-30 ~ 2026-12-11"
+    },
+    {
+      "id": "duplicate",
+      "label": "중복 게시",
+      "status": "pass",
+      "detail": "처음 보는 공고",
+      "evidence": ""
+    },
+    {
+      "id": "ledger",
+      "label": "처리 이력",
+      "status": "pass",
+      "detail": "처리 이력 없음",
+      "evidence": ""
+    },
+    {
+      "id": "region",
+      "label": "지역",
+      "status": "fail",
+      "detail": "공고 지역 서울특별시 · 프로필 인천광역시 — 대상 지역이 아님",
+      "evidence": "공고의 대상 지역과 프로필 주소지 비교"
+    },
+    {
+      "id": "fee",
+      "label": "참가비",
+      "status": "pass",
+      "detail": "0원",
+      "evidence": ""
+    },
+    {
+      "id": "onsite",
+      "label": "현장 참여",
+      "status": "fail",
+      "detail": "현장 참여·방문 접수 필요 · 이 프로필은 온라인만",
+      "evidence": "프로필 제약: 온라인으로 끝나는 사업만"
+    },
+    {
+      "id": "source",
+      "label": "원문 확보",
+      "status": "unknown",
+      "detail": "포털 요약만 수집됨 · 자격요건 원문 없음",
+      "evidence": "상세 공고문을 열어야 자격을 확정할 수 있다"
+    }
+  ],
+  "citations": [],
+  "requirements": [],
+  "fit_score": 0,
+  "days_left": 0,
+  "artifacts": [],
+  "approval": {
+    "required": false,
+    "tool": "",
+    "status": "none",
+    "decided_at": null,
+    "reason": ""
+  },
+  "llm_calls": 0,
+  "model": "",
+  "trace_steps": 0,
+  "agent_note": "",
+  "warnings": [],
+  "elapsed_s": 0.0,
+  "simulated": false,
+  "change": {},
+  "parent_event": ""
+}

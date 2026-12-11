@@ -1,0 +1,463 @@
+{
+  "captured_at": "2026-12-11T10:40:00+09:00",
+  "note": "실제 공개 공고를 2026-12-11에 수집한 스냅샷입니다. raw_text는 원문에서 자격요건·지원내용·접수방법 부분을 발췌한 것이며, 각 항목의 source.url에서 같은 내용을 확인할 수 있습니다. 공고는 수시로 변경되므로 판정 근거는 저장된 스냅샷 기준입니다.",
+  "postings": [
+    {
+      "id": "wv-112277",
+      "portal": "위비티(wevity.com)",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=21&gbn=view&gp=1&ix=112277",
+      "title": "2026 saaskr 게임 어워드 - AI로 만든 웹게임 연말 시상",
+      "host": "saaskr",
+      "organizer": "엠제이커넥트",
+      "category": "게임/소프트웨어",
+      "apply_start": "2026-10-20",
+      "apply_end": "2026-12-20",
+      "apply_end_time": "23:59",
+      "region": [
+        "전국"
+      ],
+      "targets": [
+        "개인",
+        "팀",
+        "청소년",
+        "대학생",
+        "일반"
+      ],
+      "entry_fee_krw": 0,
+      "onsite_required": false,
+      "prize": {
+        "cash_krw": 0,
+        "note": "수상 확인서(발급번호·QR 진위 확인), 메인 배너, 블로그 소개 (현재 상금·상품 없음)"
+      },
+      "benefit": "수상 확인서(발급번호·QR 진위 확인), 메인 배너, 블로그 소개",
+      "contact": "contact@saaskr.com",
+      "detail_available": true,
+      "raw_text": "2026 saaskr 게임 어워드 - AI로 만든 웹게임 연말 시상\n■ 주최 saaskr • 주관 엠제이커넥트 • 협력 루미코딩\n■ 분야: 게임 / 응모 대상: 제한 없음(청소년•대학생•일반 누구나)\n■ 접수: ~2026.12.20 (game.saaskr.com 에 게임을 공개하면 자동 후보, 참가비 없음)\n■ 결선 투표 ~2026.12.31, 발표 2027년 1월 둘째 주까지\n■ 시상: 수상 확인서(발급번호•QR 진위 확인), 메인 배너, 블로그 소개 (현재 상금•상품 없음)\n■ 문의 : contact@saaskr.com",
+      "revision": 1
+    },
+    {
+      "id": "wv-112589",
+      "portal": "위비티(wevity.com)",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=21&gbn=view&gp=1&ix=112589",
+      "title": "뉴테이크 AI 영상 공모전 - NEW TAKE ON AI",
+      "host": "뉴테이크",
+      "organizer": "(주)스튜디오프리윌루전(AI-Kive)",
+      "category": "영상/광고/IT",
+      "apply_start": "2026-12-07",
+      "apply_end": "2027-01-05",
+      "apply_end_time": "23:59",
+      "region": [
+        "전국"
+      ],
+      "targets": [
+        "개인",
+        "팀",
+        "일반",
+        "대학생",
+        "청소년"
+      ],
+      "entry_fee_krw": 0,
+      "onsite_required": false,
+      "prize": {
+        "cash_krw": 22000000,
+        "note": "총상금 5,024만 원 상당(현금 2,200만 원 + 뉴테이크 크레딧·플랜). 종합 대상 현금 1,000만 원."
+      },
+      "benefit": "총상금 5,024만 원 상당. AI 스토리텔링(가로/세로)·AI 광고 4개 부문.",
+      "contact": "공모전 페이지 채널톡",
+      "detail_available": true,
+      "raw_text": "뉴테이크 AI 영상 공모전 - NEW TAKE ON AI\n생성형 AI로 자유 주제의 영화•드라마를 만드는 AI 스토리텔링 부문과 뉴테이크의 영상 제작 경험을 알리는 AI 광고 부문에서 작품을 모집합니다.\n■ 참가 대상 : 만 14세 이상 개인 또는 팀\n■ 공모 일정\n- 작품 접수 : 2026년 12월 7일(월) 10:00부터 2027년 1월 5일(화) 23:59까지\n- 심사 : 2027년 1월 6일(수)~1월 20일(수)\n- 수상작 발표 : 2027년 1월 22일(금) 18:00\n◆ AI 스토리텔링 • AI 단편영화/드라마 • 가로 16:9, 1~10분 • AI 숏드라마 • 세로 9:16, 1~3분\n◆ AI 광고 • AI 브랜드 필름 : 가로 16:9, 15~60초 • AI 숏폼 광고 : 세로 9:16, 15~60초\n■ 출품 요건 및 접수 방법\n- 출품 가능 작품 : 개인 또는 팀이 직접 제작한 작품을 제출할 수 있습니다. 출품 시점에 타 공모전 수상 이력이 없어야 합니다.\n- 출품 한도 : 하위 부문별 1편씩 최대 4편까지 제출할 수 있습니다.\n- 영상 규격 : 작품마다 MP4 형식, FHD 이상, 2GB 이내의 단일 영상 파일로 제출해 주세요.\n- 제작 및 표기 : 생성형 AI를 활용하고 제작에 사용한 주요 AI 도구를 기재해 주세요. 이름, 팀명, 자체 로고 등 참가자를 식별할 수 있는 표시는 영상에 넣을 수 없습니다.\n- 접수 방법 : AI-Kive 공모전 페이지에서 부문을 선택하고 작품과 참가 정보를 제출해 주세요. AI-Kive에서 처음 영상을 올릴 때는 PASS 본인인증이 필요합니다.\n■ 심사 기준\n- 부문별 심사 80%와 관객평가 20%를 합산해 수상작을 선정합니다.",
+      "revision": 1
+    },
+    {
+      "id": "wv-112650",
+      "portal": "위비티(wevity.com)",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=21&gbn=view&gp=1&ix=112650",
+      "title": "2027 레드버튼 보드게임 공모전",
+      "host": "(주)레드버튼",
+      "organizer": "(주)레드버튼",
+      "category": "게임/보드게임",
+      "apply_start": "2027-01-01",
+      "apply_end": "2027-02-28",
+      "apply_end_time": "23:59",
+      "region": [
+        "전국"
+      ],
+      "targets": [
+        "개인",
+        "팀"
+      ],
+      "entry_fee_krw": 0,
+      "onsite_required": false,
+      "prize": {
+        "cash_krw": 2000000,
+        "note": "우수작 200만 원(+출시 계약금 200만 원), 가작 30만 원"
+      },
+      "benefit": "우수작 상금 200만 원, 출시 계약 시 계약금 200만 원 추가",
+      "contact": "awayminki@redbutton.co.kr",
+      "detail_available": true,
+      "raw_text": "2027 레드버튼 보드게임 공모전\n■ 공모 주제 - 레드버튼과 함께 새로운 즐거움을 만들어 갈 창작 보드게임 모집\n■ 공모 내용\n- 모집 분야: 손과 몸으로 즐기는 게임(덱스터리티), 추리게임\n- 플레이 인원: 2인·3인·4인 모두 플레이 가능\n- 플레이 시간: 30분 이내\n■ 지원 자격\n- 보드게임을 만들어 본 경험이 있는 개인 또는 팀\n- 정식 출시 및 수상 경력 무관\n- 복수 작품 출품 가능\n■ 모집 기간 - 2027년 1월 1일 ~ 2월 28일 23:59까지\n■ 지원 방법\n- 참가 신청서, 게임 기획안 및 규칙서 이메일 제출 후 실물 프로토타입 제출\n- 접수 이메일: awayminki@redbutton.co.kr\n- 우수작: 상금 200만 원 + 출시 계약 시 계약금 200만 원 추가 지급\n- 가작: 상금 30만 원",
+      "revision": 1
+    },
+    {
+      "id": "bz-128336",
+      "portal": "기업마당(bizinfo.go.kr)",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128336",
+      "title": "2027년 희망리턴패키지 재기사업화(재창업) 홈플러스 피해 소상공인 지원 모집 공고",
+      "host": "중소벤처기업부",
+      "organizer": "소상공인시장진흥공단",
+      "category": "창업/재기",
+      "apply_start": "2026-12-09",
+      "apply_end": "2026-12-23",
+      "apply_end_time": "23:59",
+      "region": [
+        "전국"
+      ],
+      "targets": [
+        "소상공인"
+      ],
+      "entry_fee_krw": 0,
+      "onsite_required": false,
+      "prize": {
+        "cash_krw": 0,
+        "note": "사업화자금·멘토링 지원(공고문 참조)"
+      },
+      "benefit": "사전교육·재창업진단, 실전교육·사업화 지원(밀착멘토링, 사업화자금)",
+      "contact": "소진공 통합콜센터 1533-0100",
+      "detail_available": true,
+      "raw_text": "2027년 희망리턴패키지 재기사업화(재창업) 홈플러스 피해 소상공인 지원 모집 공고\n- 소관부처·지자체 중소벤처기업부 / 사업수행기관 소상공인시장진흥공단\n- 신청기간 2026.12.09 ~ 2026.12.23\n- 사업개요: 홈플러스 입점 소상공인의 안정적 재기를 지원하기 위한 2027년「희망리턴패키지 재기사업화(재창업)」홈플러스 입점 소상공인 지원 사업\n☞ 홈플러스 기업회생절차 개시(‘25.3.4.) 이후 폐업한 홈플러스 입점 소상공인\n- 재창업(폐업 후 신규) : 홈플러스 기업회생절차 개시(‘25.3.4.) 후 폐업하고 공고마감일까지 사업자등록이 되지 않은 소상공인\n- 창업도약 : 홈플러스 기업회생절차 개시(‘25.3.4.) 후 폐업하고 재창업한 소상공인\n☞ 사전교육ㆍ재창업진단, 실전교육ㆍ사업화 지원\n- 사업신청 방법: 온라인 접수 (소상공인24)\n- 문의처: 소진공 통합콜센터 1533-0100",
+      "revision": 1
+    },
+    {
+      "id": "bz-128340",
+      "portal": "기업마당(bizinfo.go.kr)",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128340",
+      "title": "[강원] 2027년 석탄산업전환지역 창업활성화 지원사업 모집 공고",
+      "host": "강원특별자치도",
+      "organizer": "강원특별자치도경제진흥원",
+      "category": "창업",
+      "apply_start": "2026-12-10",
+      "apply_end": "2027-01-08",
+      "apply_end_time": "18:00",
+      "region": [
+        "강원특별자치도"
+      ],
+      "targets": [
+        "법인",
+        "단체",
+        "기업"
+      ],
+      "entry_fee_krw": 0,
+      "onsite_required": true,
+      "prize": {
+        "cash_krw": 50000000,
+        "note": "주민창업 연 50,000천 원 한도 등"
+      },
+      "benefit": "주민창업 연 50,000천 원 한도, 지역재생창업 공간조성비·사업화자금",
+      "contact": "강원특별자치도청 폐광지역지원과 033-520-7395",
+      "detail_available": true,
+      "raw_text": "[강원] 2027년 석탄산업전환지역 창업활성화 지원사업 모집 공고\n- 신청기간 2026.12.10 ~ 2027.01.08\n- 사업개요: 「강원특별자치도 폐광지역개발기금 설치 조례」 제4조에 따라 석탄산업전환지역 창업기업 발굴ㆍ육성\n☞ 주민창업, 지역재생창업, 정태영삼 맛캐다 분야 별 지원대상 상이\n- (주민창업) 석탄산업전환지역 주민 50% 이상 포함된 5명 이상 출자법인\n- (지역재생창업) 유휴공간 활용이 가능한 석탄산업전환지역 주민ㆍ단체\n- (정태영삼 맛캐다) 강원랜드 사회공헌재단의 외식업 분야 전문 컨설팅을 원하는 기업\n☞ 창업활성화 지원\n- (주민창업) 연 50,000천 원 한도 지원\n- 사업신청 방법: 방문 및 우편 접수 ※ 접수처 시군별 상이하므로 공고문 6p 참조\n- 문의처: 강원특별자치도청 폐광지역지원과 033-520-7395",
+      "revision": 1
+    },
+    {
+      "id": "bz-128331",
+      "portal": "기업마당(bizinfo.go.kr)",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128331",
+      "title": "2027년 일본 도쿄 K-ITㆍAI DX시장 전략진출 수출컨소시엄 일본 도쿄 춘계 IT 전시회(IT Week Spring) 한국관 참가기업 모집 공고",
+      "host": "중소벤처기업부",
+      "organizer": "한국디지털컨버전스협회",
+      "category": "수출",
+      "apply_start": "2026-12-09",
+      "apply_end": "2026-12-31",
+      "apply_end_time": "18:00",
+      "region": [
+        "전국"
+      ],
+      "targets": [
+        "중소기업"
+      ],
+      "entry_fee_krw": 0,
+      "onsite_required": true,
+      "prize": {
+        "cash_krw": 0,
+        "note": "부스 임차료·장치비 70% 지원(자부담 30%), 통역비 50%, 운송비 1CBM 편도 100%"
+      },
+      "benefit": "부스 임차료·장치비 70% 지원, 통역비 50% 지원, 운송비 1CBM 편도 100% 지원",
+      "contact": "한국디지털컨버전스협회 02-2658-0958",
+      "detail_available": true,
+      "raw_text": "2027년 일본 도쿄 K-ITㆍAI DX시장 전략진출 수출컨소시엄 일본 도쿄 춘계 IT 전시회(IT Week Spring) 한국관 참가기업 모집 공고\n- 신청기간 2026.12.09 ~ 2026.12.31\n- 사업개요:「2027 일본 도쿄 춘계 IT 전시회(IT Week spring)」 한국관에 참가할 업체를 모집\n☞ 중소기업기본법 제2조 및 시행령 제3조에 따른 중소기업\n※ 해당품목 : 디지털ㆍAIㆍICT 전품목\n☞ 단계별 지원 (1단계) B2B 바이어발굴, (2단계) 현지홍보마케팅, (3단계) 후속 수출전략ㆍ계약 실무컨설팅 100%\n- 부스 임차료 및 장치비 70% 지원\n- 통역비 50% 지원\n- 운송비 1CBM 편도 100% 지원\n- 3단계 바이어초청 상담회 비용 70% 지원\n- 사업신청 방법: 온라인 접수 (중소기업해외전시포탈)\n- 문의처: 한국디지털컨버전스협회 02-2658-0958, cbh0726@kodica.or.kr",
+      "revision": 1
+    },
+    {
+      "id": "wv-112474",
+      "portal": "위비티(wevity.com)",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=21&gbn=view&gp=1&ix=112474",
+      "title": "일상 속 아이디어를 AI로 웹·앱 서비스로! INNO-CODER AI HACKATHON 참가팀 모집",
+      "host": "(재)운당나눔재단, (재)울산창조경제혁신센터",
+      "organizer": "팀모노리스 운영사무국",
+      "category": "게임/소프트웨어",
+      "apply_start": "2026-11-19",
+      "apply_end": "2026-11-29",
+      "apply_end_time": "23:59",
+      "region": [
+        "울산광역시"
+      ],
+      "targets": [
+        "고등학생",
+        "대학생",
+        "예비창업자"
+      ],
+      "entry_fee_krw": 0,
+      "onsite_required": true,
+      "prize": {
+        "cash_krw": 800000,
+        "note": "총상금 200만 원(대상 80만 원)"
+      },
+      "benefit": "1박 2일 숙박·식사 제공, 전문가 멘토링, 총상금 200만 원",
+      "contact": "ksy@team-mono.com",
+      "detail_available": true,
+      "raw_text": "일상 속 아이디어를 AI로 웹·앱 서비스로! INNO-CODER AI HACKATHON 참가팀 모집\n일상 속 아이디어를 AI로 웹, 앱 서비스로 만들어 보는 1박 2일 해커톤입니다.\n■ 지원 자격\n- 고등학생, 대학생 재학생 및 예비창업자\n- 팀원 중 1명 이상이 울산에 거주하거나 울산 소재 학교에 재학 중이면 타지역 팀원도 참여 가능\n- 1박 2일 전체 일정 참여 가능한 팀, AI와 코딩 경험 무관\n■ 모집 기간\n- 접수: 공고일부터 2026년 11월 29일(일)까지\n- 해커톤: 12월 5일(토) 13:00 부터 12월 6일(일) 16:30 까지, 울산 관내 호텔\n■ 지원 방법 - 팀 대표가 구글폼으로 신청 (10개 팀 내외, 접수순 선발)\n■ 공모전 시상내역 (총상금 200만 원)",
+      "revision": 1
+    },
+    {
+      "id": "wv-112329",
+      "portal": "위비티(wevity.com)",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=21&gbn=view&gp=1&ix=112329",
+      "title": "2026 제천시장배 전국 e-스포츠 대회",
+      "host": "제천시",
+      "organizer": "제천문화관광재단",
+      "category": "게임/e스포츠",
+      "apply_start": "2026-11-05",
+      "apply_end": "2026-12-07",
+      "apply_end_time": "23:59",
+      "region": [
+        "전국"
+      ],
+      "targets": [
+        "개인",
+        "팀"
+      ],
+      "entry_fee_krw": 0,
+      "onsite_required": true,
+      "prize": {
+        "cash_krw": 30000000,
+        "note": "총상금 3,000만 원"
+      },
+      "benefit": "총상금 3,000만 원",
+      "contact": "GGGL 참가신청 페이지",
+      "detail_available": true,
+      "raw_text": "2026 제천시장배 전국 e-스포츠 대회\n■ 참가 종목\n- 리그 오브 레전드(LoL) | 5인 1팀\n- 발로란트(VALORANT) | 5인 1팀\n- 브롤스타즈(Brawl Stars) | 3인 1팀\n■ 대회 일정\n- 참가 접수 : 11. 5.(목) ~ 12. 7.(월)\n- 온라인 예선 : 12. 12.(토) ~ 12. 13.(일)\n- 오프라인 본선 : 12. 19.(토) ~ 12. 20.(일)\n- 장소 : 충북 제천체육관\n전국 만 12세 이상 아마추어 게이머라면 도전 가능!",
+      "revision": 1
+    },
+    {
+      "id": "wv-111767",
+      "portal": "위비티(wevity.com)",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=21&gbn=view&gp=1&ix=111767",
+      "title": "2026 충북글로벌게임센터 AI 게임 개발 공모전",
+      "host": "청주시문화산업진흥재단",
+      "organizer": "충북글로벌게임센터",
+      "category": "게임/소프트웨어",
+      "apply_start": "2026-10-26",
+      "apply_end": "2026-10-30",
+      "apply_end_time": "17:00",
+      "region": [
+        "충청북도"
+      ],
+      "targets": [
+        "개인",
+        "단체"
+      ],
+      "entry_fee_krw": 0,
+      "onsite_required": false,
+      "prize": {
+        "cash_krw": 8000000,
+        "note": "총상금 2,800만 원(대상 800만 원)"
+      },
+      "benefit": "총상금 2,800만 원",
+      "contact": "043-219-1717",
+      "detail_available": true,
+      "raw_text": "2026 충북글로벌게임센터 AI 게임 개발 공모전\n■ 공모 주제 - AI를 활용하여 제작한 미출시 게임 및 개발중인 게임\n■ 지원 자격\n- 공고일 기준 충청북도에 주소지를 두고 있는 5인이하의 단체 또는 개인 (출품작 1개 한정)\n- 팀으로 참가하는 경우 대표자는 공고일 기준 충북 내에 주소지를 두고 있어야 하며, 팀원의 거주지역에는 제한을 두지 않음\n■ 모집 기간 - 2026. 10. 26.(월) 09:00 ~ 10. 30.(금) 17:00 까지\n■ 지원 방법 - 구글 폼을 통한 접수\n- 총상금 2800만원(대상 800만원)",
+      "revision": 1
+    },
+    {
+      "id": "wv-111628",
+      "portal": "위비티(wevity.com)",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=21&gbn=view&gp=1&ix=111628",
+      "title": "2026 조달청 AI 게임·콘텐츠 공모전",
+      "host": "조달청",
+      "organizer": "조달청",
+      "category": "게임/콘텐츠",
+      "apply_start": "2026-10-12",
+      "apply_end": "2026-11-22",
+      "apply_end_time": "23:59",
+      "region": [
+        "전국"
+      ],
+      "targets": [
+        "개인",
+        "팀",
+        "일반"
+      ],
+      "entry_fee_krw": 0,
+      "onsite_required": false,
+      "prize": {
+        "cash_krw": 2000000,
+        "note": "대상 200만 원, 부문별 최우수·우수·참가상"
+      },
+      "benefit": "대상 200만 원, AI 게임·시나리오·영상 부문 시상",
+      "contact": "070-7209-3702",
+      "detail_available": true,
+      "raw_text": "2026 조달청 AI 게임·콘텐츠 공모전\n■ 공모대상 - 대한민국 국민 누구나 (개인 또는 팀)\n■ 접수기간 : 2026. 10. 12.(월) ~ 11. 22.(일)\n■ 출품수 - 1인 또는 1팀(10명 이내)당 부문별 1개 작품 출품 가능\n■ 공모주제 - 조달청 또는 조달정책 소재 자유주제 ※ AI 시나리오 부문: 「2050년 미래의 조달청」\n■ 시상내역 - 대상 : 통합 1점 / 200만원 - 최우수상 AI 게임 1점 / 80만원, AI 시나리오 1점 / 40만원, AI 영상 1점 / 40만원",
+      "revision": 1
+    },
+    {
+      "id": "wv-112015",
+      "portal": "위비티(wevity.com)",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=21&gbn=view&gp=1&ix=112015",
+      "title": "[코리아 인디게임 쇼케이스] 2026 인디게임 서포터즈 모집",
+      "host": "한국콘텐츠진흥원",
+      "organizer": "더프레임코리아",
+      "category": "서포터즈",
+      "apply_start": "2026-10-30",
+      "apply_end": "2026-11-11",
+      "apply_end_time": "23:59",
+      "region": [
+        "전국"
+      ],
+      "targets": [
+        "개인",
+        "일반",
+        "대학생"
+      ],
+      "entry_fee_krw": 0,
+      "onsite_required": true,
+      "prize": {
+        "cash_krw": 50000,
+        "note": "굿즈, 커피 쿠폰, 5만 원 상당 문화상품권, 우수 서포터즈 애플워치"
+      },
+      "benefit": "굿즈·문화상품권 등 대외활동 혜택",
+      "contact": "k-indiegame@theframekorea.com",
+      "detail_available": true,
+      "raw_text": "[코리아 인디게임 쇼케이스] 2026 인디게임 서포터즈 모집\n■ 지원 자격 - 인디게임에 관심있는 유저 누구나 (SNS 활발한 유저 우대 선정)\n■ 모집 기간 - 2026년 10월 30일(금)~11월 11일(수)\n■ 활동 내용\nMISSION 1. 쇼케이스 개최 소식 홍보, 담당 게임 소개 콘텐츠 게재(1회)\nMISSION 2. 쇼케이스 및 현장 프로그램 참가 / 행사 사진 촬영 (오프라인 현장 참가 필수) *일시: 12월 10일(목) *장소: 그래비티 조선 서울 판교\nMISSION 3. 사후 홍보물 제작 및 SNS 포스팅(1회)\n■ 대외활동 혜택 1. 코리아인디게임쇼케이스 굿즈 2. 커피 쿠폰 3. 5만원 상당의 문화상품권",
+      "revision": 1
+    },
+    {
+      "id": "wv-112313",
+      "portal": "위비티(wevity.com)",
+      "url": "https://www.wevity.com/?c=find&s=1&gub=1&cidx=21&gbn=view&gp=1&ix=112313",
+      "title": "디어비 글로벌 런칭 공모전",
+      "host": "DEARBE Corp.",
+      "organizer": "DEARBE Corp.",
+      "category": "게임/캐릭터",
+      "apply_start": "2026-11-02",
+      "apply_end": "2026-11-22",
+      "apply_end_time": "23:59",
+      "region": [
+        "전국"
+      ],
+      "targets": [
+        "개인",
+        "일반",
+        "대학생"
+      ],
+      "entry_fee_krw": 0,
+      "onsite_required": false,
+      "prize": {
+        "cash_krw": 5000000,
+        "note": "1등 500만 원"
+      },
+      "benefit": "AI 캐릭터·테마 창작 공모, 1등 500만 원",
+      "contact": "디어비 공식 홈페이지",
+      "detail_available": true,
+      "raw_text": "디어비 글로벌 런칭 공모전\n■ 공모 주제 - AI 컴패니언 채팅 플랫폼 '디어비'에서 이용자와 대화하는 나만의 AI 캐릭터·테마를 만들어 출품하는 창작 공모전\n■ 지원 자격\n구글 플레이, 웹 PC 버전에서 참가 가능한 AI 캐릭터 채팅 제작자\niOS 이용자는 웹을 통해 참여 가능\n한국·일본·미국·홍콩·대만 거주 성인 (미성년자 참여 불가)\n■ 모집 기간 접수: 11월 2일(월) 10:00 ~ 11월 22일(일) 23:59 (KST)\n■ 지원 방법 - 디어비에서 '제작' > '캐릭터' 또는 '테마' 메뉴에서 스마트크리에이터로 작품 제작",
+      "revision": 1
+    },
+    {
+      "id": "bz-128336-mirror",
+      "portal": "소상공인24(sbiz24.kr)",
+      "url": "https://www.sbiz24.kr/#/pbanc/872",
+      "title": "2027년 희망리턴패키지 재기사업화(재창업) 홈플러스 피해 소상공인 지원 모집 공고",
+      "host": "중소벤처기업부",
+      "organizer": "소상공인시장진흥공단",
+      "category": "창업/재기",
+      "apply_start": "2026-12-09",
+      "apply_end": "2026-12-23",
+      "apply_end_time": "23:59",
+      "region": [
+        "전국"
+      ],
+      "targets": [
+        "소상공인"
+      ],
+      "entry_fee_krw": 0,
+      "onsite_required": false,
+      "prize": {
+        "cash_krw": 0,
+        "note": "사업화자금·멘토링 지원"
+      },
+      "benefit": "사전교육·재창업진단, 실전교육·사업화 지원",
+      "contact": "소상공인24 1644-5302",
+      "detail_available": true,
+      "mirror_of": "bz-128336",
+      "raw_text": "2027년 희망리턴패키지 재기사업화(재창업) 홈플러스 피해 소상공인 지원 모집 공고\n- 소관부처·지자체 중소벤처기업부 / 사업수행기관 소상공인시장진흥공단\n- 신청기간 2026.12.09 ~ 2026.12.23\n- 사업개요: 홈플러스 입점 소상공인의 안정적 재기를 지원\n☞ 홈플러스 기업회생절차 개시(‘25.3.4.) 이후 폐업한 홈플러스 입점 소상공인\n- 사업신청 방법: 온라인 접수 (소상공인24)\n- 문의처: 소상공인24 1644-5302",
+      "revision": 1
+    },
+    {
+      "id": "ks-101230",
+      "portal": "K-Startup(k-startup.go.kr)",
+      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do",
+      "title": "2026년 모두의 창업 재도전 프로그램 2회차 \"Startup Re– AI로 다시 만드는 창업 아이디어\" 참여자 모집",
+      "host": "재단법인 관악중소벤처진흥원",
+      "organizer": "재단법인 관악중소벤처진흥원",
+      "category": "멘토링·컨설팅·교육",
+      "apply_start": "2026-12-08",
+      "apply_end": "2026-12-13",
+      "apply_end_time": "23:59",
+      "region": [
+        "미확인"
+      ],
+      "targets": [
+        "미확인"
+      ],
+      "entry_fee_krw": 0,
+      "onsite_required": false,
+      "prize": {
+        "cash_krw": 0,
+        "note": "미확인"
+      },
+      "benefit": "미확인",
+      "contact": "미확인",
+      "detail_available": false,
+      "raw_text": "2026년 모두의 창업 재도전 프로그램 2회차 \"Startup Re– AI로 다시 만드는 창업 아이디어\" 참여자 모집\n- 재단법인 관악중소벤처진흥원\n- 등록일자 2026-12-09 시작일자 2026-12-08 마감일자 2026-12-13\n- 구분: 멘토링ㆍ컨설팅ㆍ교육 (K-Startup 모집중 목록 요약. 상세 공고문은 포털에서 열어야 하며 이 스냅샷에는 포함되지 않음)",
+      "revision": 1
+    },
+    {
+      "id": "ks-101228",
+      "portal": "K-Startup(k-startup.go.kr)",
+      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do",
+      "title": "2026 SVC Seoul 멤버십(확장형) 모집공고",
+      "host": "창업진흥원",
+      "organizer": "창업진흥원",
+      "category": "시설·공간·보육",
+      "apply_start": "2026-11-30",
+      "apply_end": "2026-12-11",
+      "apply_end_time": "18:00",
+      "region": [
+        "서울특별시"
+      ],
+      "targets": [
+        "창업기업"
+      ],
+      "entry_fee_krw": 0,
+      "onsite_required": true,
+      "prize": {
+        "cash_krw": 0,
+        "note": "입주 공간 지원"
+      },
+      "benefit": "서울 소재 보육 공간",
+      "contact": "미확인",
+      "detail_available": false,
+      "raw_text": "2026 SVC Seoul 멤버십(확장형) 모집공고\n- 창업진흥원\n- 등록일자 2026-12-09 시작일자 2026-12-07 마감일자 2026-12-11\n- 구분: 시설ㆍ공간ㆍ보육 (K-Startup 모집중 목록 요약. 상세 공고문은 포털에서 열어야 하며 이 스냅샷에는 포함되지 않음)",
+      "revision": 1
+    }
+  ]
+}

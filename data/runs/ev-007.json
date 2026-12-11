@@ -1,0 +1,135 @@
+{
+  "run_id": "ev-007",
+  "event_id": "ev-007",
+  "posting_id": "wv-112650",
+  "posting_title": "2027 레드버튼 보드게임 공모전",
+  "profile_id": "person",
+  "decision": "hold",
+  "policy_decision": "silent",
+  "agent_decision": "hold",
+  "eligibility": "ineligible",
+  "headline": "확인 필요",
+  "reason": "보드게임 제작 경험 여부가 불분명하고 실물 프로토타입 제출(오프라인 요건)이 온라인 전용 제약과 충돌하여 사용자 확인이 필요합니다.",
+  "gates": [
+    {
+      "id": "deadline",
+      "label": "접수 기간",
+      "status": "pass",
+      "detail": "마감 2027-02-28 23:59 · D-79",
+      "evidence": "신청기간 2027-01-01 ~ 2027-02-28"
+    },
+    {
+      "id": "duplicate",
+      "label": "중복 게시",
+      "status": "pass",
+      "detail": "처음 보는 공고",
+      "evidence": ""
+    },
+    {
+      "id": "ledger",
+      "label": "처리 이력",
+      "status": "pass",
+      "detail": "처리 이력 없음",
+      "evidence": ""
+    },
+    {
+      "id": "region",
+      "label": "지역",
+      "status": "pass",
+      "detail": "지역 제한 없음",
+      "evidence": ""
+    },
+    {
+      "id": "fee",
+      "label": "참가비",
+      "status": "pass",
+      "detail": "0원",
+      "evidence": ""
+    },
+    {
+      "id": "onsite",
+      "label": "현장 참여",
+      "status": "pass",
+      "detail": "현장 참여 불필요",
+      "evidence": ""
+    },
+    {
+      "id": "source",
+      "label": "원문 확보",
+      "status": "pass",
+      "detail": "공고 원문 저장됨",
+      "evidence": ""
+    }
+  ],
+  "citations": [
+    {
+      "quote": "보드게임을 만들어 본 경험이 있는 개인 또는 팀",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "quote": "보드게임을 만들어 본 경험이 있는 개인 또는 팀",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "quote": "참가 신청서, 게임 기획안 및 규칙서 이메일 제출 후 실물 프로토타입 제출",
+      "verified": true,
+      "note": ""
+    }
+  ],
+  "requirements": [
+    {
+      "axis": "entity",
+      "question": "보드게임을 만들어 본 경험이 있는 개인 또는 팀",
+      "quote": "보드게임을 만들어 본 경험이 있는 개인 또는 팀",
+      "profile_fact": "entity=개인",
+      "satisfied": "true",
+      "note": ""
+    },
+    {
+      "axis": "experience",
+      "question": "보드게임을 직접 만들어 본 경험이 있으신가요?",
+      "quote": "보드게임을 만들어 본 경험이 있는 개인 또는 팀",
+      "profile_fact": "디지털 앱·게임 제작 40여 종이나 보드게임 제작 경험은 명시되어 있지 않음",
+      "satisfied": "unknown",
+      "note": ""
+    },
+    {
+      "axis": "other",
+      "question": "온라인만 진행하는 제약이 있는데, 실물 프로토타입을 제작하여 제출하실 수 있나요?",
+      "quote": "참가 신청서, 게임 기획안 및 규칙서 이메일 제출 후 실물 프로토타입 제출",
+      "profile_fact": "constraints.online_only = true",
+      "satisfied": "false",
+      "note": ""
+    }
+  ],
+  "fit_score": 56,
+  "days_left": 79,
+  "artifacts": [
+    {
+      "kind": "question",
+      "title": "확인 질문",
+      "body": "# 확인이 필요한 한 가지\n\n보드게임을 직접 만들어 본 경험이 있으신가요?\n\n답에 따라: 예 → 준비 착수 / 아니오 → 이 건은 넘깁니다.\n",
+      "path": "data/runs/ev-007/artifacts/question-confirm.md"
+    }
+  ],
+  "approval": {
+    "required": false,
+    "tool": "",
+    "status": "none",
+    "decided_at": null,
+    "reason": ""
+  },
+  "llm_calls": 9,
+  "model": "gemini-3.5-flash-lite",
+  "trace_steps": 42,
+  "agent_note": "결정: hold\n이유: 보드게임 제작 경험 여부가 명확하지 않고, 실물 프로토타입 제출(오프라인 조건)이 사용자 제약(온라인만)과 충돌합니다.\n다음 단계: 사용자에게 보드게임 제작 경험 및 실물 프로토타입 제작·제출 가능 여부를 확인합니다.",
+  "warnings": [
+    "모델 판정(needs_check)과 요건 결과가 달라 근거 기준(ineligible)으로 다시 계산"
+  ],
+  "elapsed_s": 39.2,
+  "simulated": false,
+  "change": {},
+  "parent_event": ""
+}

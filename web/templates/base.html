@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}눈치 — 개인 지원사업 비서{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><span class="mark">눈</span> 눈치 <span class="tag">beta</span></div>
+    <nav class="nav">
+      <a class="active" href="/">인박스 <span class="count">{{ stats.total if stats else '' }}</span></a>
+      <a href="/">결정 기록</a>
+      <a href="/posting/wv-112277">근거 원문</a>
+      <a href="/">프로필 · 규칙</a>
+    </nav>
+    <div class="rail-foot">
+      {% if profile %}
+      <div class="profile-card">
+        <div class="avatar">{{ profile.name[:1] }}</div>
+        <div>
+          <div class="pname">{{ profile.name }}</div>
+          <div class="pmeta">{{ profile.label }}</div>
+        </div>
+      </div>
+      {% endif %}
+      <div class="rule-note">새 정보가 없으면 말하지 않습니다.<br>외부로 나가는 행동은 승인 뒤에 합니다.</div>
+    </div>
+  </aside>
+  <main class="main">
+    {% block body %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

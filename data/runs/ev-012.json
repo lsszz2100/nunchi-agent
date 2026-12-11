@@ -1,0 +1,85 @@
+{
+  "run_id": "ev-012",
+  "event_id": "ev-012",
+  "posting_id": "wv-111767",
+  "posting_title": "2026 충북글로벌게임센터 AI 게임 개발 공모전",
+  "profile_id": "person",
+  "decision": "silent",
+  "policy_decision": "",
+  "agent_decision": "",
+  "eligibility": "ineligible",
+  "headline": "개입하지 않음",
+  "reason": "접수 기간: 마감 2026-10-30 17:00 · 마감 42일 경과",
+  "gates": [
+    {
+      "id": "deadline",
+      "label": "접수 기간",
+      "status": "fail",
+      "detail": "마감 2026-10-30 17:00 · 마감 42일 경과",
+      "evidence": "신청기간 2026-10-26 ~ 2026-10-30"
+    },
+    {
+      "id": "duplicate",
+      "label": "중복 게시",
+      "status": "pass",
+      "detail": "처음 보는 공고",
+      "evidence": ""
+    },
+    {
+      "id": "ledger",
+      "label": "처리 이력",
+      "status": "pass",
+      "detail": "처리 이력 없음",
+      "evidence": ""
+    },
+    {
+      "id": "region",
+      "label": "지역",
+      "status": "fail",
+      "detail": "공고 지역 충청북도 · 프로필 인천광역시 — 대상 지역이 아님",
+      "evidence": "공고의 대상 지역과 프로필 주소지 비교"
+    },
+    {
+      "id": "fee",
+      "label": "참가비",
+      "status": "pass",
+      "detail": "0원",
+      "evidence": ""
+    },
+    {
+      "id": "onsite",
+      "label": "현장 참여",
+      "status": "pass",
+      "detail": "현장 참여 불필요",
+      "evidence": ""
+    },
+    {
+      "id": "source",
+      "label": "원문 확보",
+      "status": "pass",
+      "detail": "공고 원문 저장됨",
+      "evidence": ""
+    }
+  ],
+  "citations": [],
+  "requirements": [],
+  "fit_score": 0,
+  "days_left": -42,
+  "artifacts": [],
+  "approval": {
+    "required": false,
+    "tool": "",
+    "status": "none",
+    "decided_at": null,
+    "reason": ""
+  },
+  "llm_calls": 0,
+  "model": "",
+  "trace_steps": 0,
+  "agent_note": "",
+  "warnings": [],
+  "elapsed_s": 0.0,
+  "simulated": false,
+  "change": {},
+  "parent_event": ""
+}

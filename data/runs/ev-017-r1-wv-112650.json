@@ -1,0 +1,100 @@
+{
+  "run_id": "ev-017-r1-wv-112650",
+  "event_id": "ev-017",
+  "posting_id": "wv-112650",
+  "posting_title": "2027 레드버튼 보드게임 공모전",
+  "profile_id": "business",
+  "decision": "silent",
+  "policy_decision": "silent",
+  "agent_decision": "silent",
+  "eligibility": "ineligible",
+  "headline": "개입하지 않음",
+  "reason": "보드게임 제작 경험이 필수 자격요건인데, 사용자는 앱·게임 개발 경력만 있어 자격이 되지 않습니다.",
+  "gates": [
+    {
+      "id": "deadline",
+      "label": "접수 기간",
+      "status": "pass",
+      "detail": "마감 2027-02-28 23:59 · D-79",
+      "evidence": "신청기간 2027-01-01 ~ 2027-02-28"
+    },
+    {
+      "id": "duplicate",
+      "label": "중복 게시",
+      "status": "pass",
+      "detail": "처음 보는 공고",
+      "evidence": ""
+    },
+    {
+      "id": "ledger",
+      "label": "처리 이력",
+      "status": "pass",
+      "detail": "처리 이력 없음",
+      "evidence": ""
+    },
+    {
+      "id": "region",
+      "label": "지역",
+      "status": "pass",
+      "detail": "지역 제한 없음",
+      "evidence": ""
+    },
+    {
+      "id": "fee",
+      "label": "참가비",
+      "status": "pass",
+      "detail": "0원",
+      "evidence": ""
+    },
+    {
+      "id": "onsite",
+      "label": "현장 참여",
+      "status": "pass",
+      "detail": "현장 참여 불필요",
+      "evidence": ""
+    },
+    {
+      "id": "source",
+      "label": "원문 확보",
+      "status": "pass",
+      "detail": "공고 원문 저장됨",
+      "evidence": ""
+    }
+  ],
+  "citations": [
+    {
+      "quote": "보드게임을 만들어 본 경험이 있는 개인 또는 팀",
+      "verified": true,
+      "note": "공고는 '보드게임' 제작 경험을 명시하고 있으며, 사용자의 앱·게임 개발 경력은 이에 해당하지 않습니다."
+    }
+  ],
+  "requirements": [
+    {
+      "axis": "experience",
+      "question": "보드게임을 만들어 본 경험이 있는가?",
+      "quote": "보드게임을 만들어 본 경험이 있는 개인 또는 팀",
+      "profile_fact": "앱·게임 개발 경력 보유, 보드게임 개발 경험 없음",
+      "satisfied": "false",
+      "note": "공고는 '보드게임' 제작 경험을 명시하고 있으며, 사용자의 앱·게임 개발 경력은 이에 해당하지 않습니다."
+    }
+  ],
+  "fit_score": 56,
+  "days_left": 79,
+  "artifacts": [],
+  "approval": {
+    "required": false,
+    "tool": "",
+    "status": "none",
+    "decided_at": null,
+    "reason": ""
+  },
+  "llm_calls": 9,
+  "model": "gemini-3.1-flash-lite",
+  "trace_steps": 36,
+  "agent_note": "판단 완료 / 자격 미달 / 보드게임 제작 경험이 필수 요건이나 사용자의 경력은 앱·게임에 국한되어 있어 지원 대상이 아닙니다.",
+  "warnings": [],
+  "elapsed_s": 44.3,
+  "simulated": false,
+  "change": {},
+  "parent_event": ""
+}

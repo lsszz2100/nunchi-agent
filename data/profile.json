@@ -1,0 +1,155 @@
+{
+  "active": "person",
+  "profiles": {
+    "person": {
+      "profile_id": "person",
+      "label": "개인 · 온라인만",
+      "summary": "AI·코딩 강사 겸 1인 콘텐츠 제작자. 평일 저녁과 주말 몇 시간만 쓸 수 있고, 참가비가 드는 곳과 상주·방문이 필요한 곳은 지원하지 않는다.",
+      "name": "김선우",
+      "region": "인천광역시",
+      "entity": "개인",
+      "business": null,
+      "interests": [
+        "AI",
+        "앱·게임 개발",
+        "영상 제작",
+        "교육·강의"
+      ],
+      "goals": [
+        "수익화",
+        "포트폴리오"
+      ],
+      "constraints": {
+        "no_fee": true,
+        "online_only": true,
+        "max_prep_days": 10,
+        "weekly_hours": 8
+      },
+      "preferences": {
+        "lead_time_days": 14,
+        "prioritize_cash_prize": true,
+        "prefer_repeatable_format": true
+      },
+      "history": [],
+      "age": 39,
+      "assets": [
+        {
+          "kind": "출시 앱·게임",
+          "name": "플레이스토어 앱·게임 40여 종",
+          "note": "직접 기획·개발·출시"
+        },
+        {
+          "kind": "영상 채널",
+          "name": "유튜브 쇼츠 채널 2곳 운영",
+          "note": "역사·정보 쇼츠, AI 영상"
+        },
+        {
+          "kind": "강의",
+          "name": "IT·AI 강의(ITQ·컴활·생성형 AI)",
+          "note": "오프라인·온라인 강의 경력"
+        },
+        {
+          "kind": "저술",
+          "name": "전자책 8권(생성형 AI 활용)",
+          "note": "플랫폼 출간"
+        },
+        {
+          "kind": "도구",
+          "name": "생성형 AI 영상·이미지 제작 파이프라인",
+          "note": "AI 도구로 제작물 생산"
+        }
+      ],
+      "capabilities": [
+        "앱·게임 개발",
+        "영상 제작",
+        "강의·교육",
+        "글쓰기",
+        "AI 도구 운용"
+      ],
+      "exclusions": [
+        "홈플러스 입점 이력 없음",
+        "고등학생·대학생 재학 신분 아님(성인)",
+        "충청북도·강원특별자치도·울산에 주소지 없음",
+        "5인 이상 팀을 꾸려 참가하지 않음(1인 작업 기본)"
+      ]
+    },
+    "business": {
+      "profile_id": "business",
+      "label": "사업자 · 오프라인 허용",
+      "summary": "같은 사람이지만 소상공인 사업자(누리랩) 명의로 넣는다. 자부담이 있어도 회사 비용으로 처리하고, 중요한 전시회라면 하루 정도는 현장에 간다.",
+      "name": "김선우",
+      "region": "인천광역시",
+      "entity": "사업자",
+      "business": {
+        "entity_name": "누리랩",
+        "type": "소상공인(개인사업자)",
+        "since": "2024",
+        "employees": 2
+      },
+      "interests": [
+        "AI",
+        "앱·게임 개발",
+        "영상 제작",
+        "교육·강의",
+        "수출"
+      ],
+      "goals": [
+        "수익화",
+        "사업 확장"
+      ],
+      "constraints": {
+        "no_fee": false,
+        "online_only": false,
+        "max_prep_days": 14,
+        "weekly_hours": 12
+      },
+      "preferences": {
+        "lead_time_days": 14,
+        "prioritize_cash_prize": true,
+        "prefer_repeatable_format": true
+      },
+      "history": [],
+      "age": 39,
+      "assets": [
+        {
+          "kind": "출시 앱·게임",
+          "name": "플레이스토어 앱·게임 40여 종",
+          "note": "직접 기획·개발·출시"
+        },
+        {
+          "kind": "영상 채널",
+          "name": "유튜브 쇼츠 채널 2곳 운영",
+          "note": "역사·정보 쇼츠, AI 영상"
+        },
+        {
+          "kind": "강의",
+          "name": "IT·AI 강의(ITQ·컴활·생성형 AI)",
+          "note": "오프라인·온라인 강의 경력"
+        },
+        {
+          "kind": "저술",
+          "name": "전자책 8권(생성형 AI 활용)",
+          "note": "플랫폼 출간"
+        },
+        {
+          "kind": "도구",
+          "name": "생성형 AI 영상·이미지 제작 파이프라인",
+          "note": "AI 도구로 제작물 생산"
+        }
+      ],
+      "capabilities": [
+        "앱·게임 개발",
+        "영상 제작",
+        "강의·교육",
+        "글쓰기",
+        "AI 도구 운용"
+      ],
+      "exclusions": [
+        "홈플러스 입점 이력 없음",
+        "고등학생·대학생 재학 신분 아님(성인)",
+        "충청북도·강원특별자치도·울산에 주소지 없음",
+        "5인 이상 팀을 꾸려 참가하지 않음(1인 작업 기본)"
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "run_id": "ev-007-f1",
+  "event_id": "ev-007",
+  "posting_id": "wv-112650",
+  "posting_title": "2027 레드버튼 보드게임 공모전",
+  "profile_id": "business",
+  "decision": "silent",
+  "policy_decision": "",
+  "agent_decision": "",
+  "eligibility": null,
+  "headline": "사용자가 거절함",
+  "reason": "사용자가 거절: 메일은 내가 직접 보낼게. 이 건은 넘겨.",
+  "gates": [],
+  "citations": [],
+  "requirements": [],
+  "fit_score": 0,
+  "days_left": 79,
+  "artifacts": [],
+  "approval": {
+    "required": true,
+    "tool": "send_email",
+    "status": "rejected",
+    "decided_at": "2026-12-11T11:58:58+09:00",
+    "reason": "메일은 내가 직접 보낼게. 이 건은 넘겨."
+  },
+  "llm_calls": 2,
+  "model": "gemini-3.5-flash-lite",
+  "trace_steps": 8,
+  "agent_note": "",
+  "warnings": [
+    "모델 한도로 그래프를 재개하지 못하고 결정만 기록했습니다."
+  ],
+  "elapsed_s": 0.0,
+  "simulated": false,
+  "change": {},
+  "parent_event": "ev-007"
+}

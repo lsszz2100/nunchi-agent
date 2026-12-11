@@ -1,0 +1,164 @@
+{
+  "batch_id": "batch-2026-12-11",
+  "note": "2026-12-11 10:40에 수집한 공고를 사서함에 넣은 순서대로 재생하는 이벤트 묶음입니다. 'simulated: true'가 붙은 이벤트는 공고 사이트에서 실제로 일어난 변경이 아니라, 변경 감지·정정 동작을 보여 주기 위해 2차 수집 결과를 흉내 낸 것입니다(README 참고).",
+  "events": [
+    {
+      "id": "ev-001",
+      "at": "2026-12-11T10:41:00+09:00",
+      "type": "posting_discovered",
+      "posting_id": "wv-112277",
+      "source": "위비티 신규 게시글",
+      "expectation": null
+    },
+    {
+      "id": "ev-002",
+      "at": "2026-12-11T10:41:20+09:00",
+      "type": "posting_discovered",
+      "posting_id": "wv-112589",
+      "source": "위비티 신규 게시글",
+      "expectation": null
+    },
+    {
+      "id": "ev-003",
+      "at": "2026-12-11T10:41:40+09:00",
+      "type": "posting_discovered",
+      "posting_id": "wv-111628",
+      "source": "위비티 신규 게시글",
+      "expectation": null
+    },
+    {
+      "id": "ev-004",
+      "at": "2026-12-11T10:42:00+09:00",
+      "type": "posting_discovered",
+      "posting_id": "bz-128336",
+      "source": "기업마당 신규 게시글",
+      "expectation": null
+    },
+    {
+      "id": "ev-005",
+      "at": "2026-12-11T10:42:20+09:00",
+      "type": "posting_discovered",
+      "posting_id": "bz-128336-mirror",
+      "source": "소상공인24 신규 게시글(같은 공고가 다른 포털에 게시)",
+      "expectation": null
+    },
+    {
+      "id": "ev-006",
+      "at": "2026-12-11T10:42:40+09:00",
+      "type": "posting_discovered",
+      "posting_id": "bz-128331",
+      "source": "기업마당 신규 게시글",
+      "expectation": null
+    },
+    {
+      "id": "ev-007",
+      "at": "2026-12-11T10:43:00+09:00",
+      "type": "posting_discovered",
+      "posting_id": "wv-112650",
+      "source": "위비티 신규 게시글",
+      "expectation": null
+    },
+    {
+      "id": "ev-008",
+      "at": "2026-12-11T10:43:20+09:00",
+      "type": "posting_discovered",
+      "posting_id": "ks-101230",
+      "source": "K-Startup 신규 게시글",
+      "expectation": null
+    },
+    {
+      "id": "ev-009",
+      "at": "2026-12-11T10:43:40+09:00",
+      "type": "posting_discovered",
+      "posting_id": "bz-128340",
+      "source": "기업마당 신규 게시글",
+      "expectation": null
+    },
+    {
+      "id": "ev-010",
+      "at": "2026-12-11T10:44:00+09:00",
+      "type": "posting_discovered",
+      "posting_id": "wv-112474",
+      "source": "위비티 신규 게시글",
+      "expectation": null
+    },
+    {
+      "id": "ev-011",
+      "at": "2026-12-11T10:44:20+09:00",
+      "type": "posting_discovered",
+      "posting_id": "wv-112329",
+      "source": "위비티 신규 게시글",
+      "expectation": null
+    },
+    {
+      "id": "ev-012",
+      "at": "2026-12-11T10:44:40+09:00",
+      "type": "posting_discovered",
+      "posting_id": "wv-111767",
+      "source": "위비티 신규 게시글",
+      "expectation": null
+    },
+    {
+      "id": "ev-013",
+      "at": "2026-12-11T10:45:00+09:00",
+      "type": "posting_discovered",
+      "posting_id": "wv-112015",
+      "source": "위비티 신규 게시글",
+      "expectation": null
+    },
+    {
+      "id": "ev-014",
+      "at": "2026-12-11T10:45:20+09:00",
+      "type": "posting_discovered",
+      "posting_id": "wv-112313",
+      "source": "위비티 신규 게시글",
+      "expectation": null
+    },
+    {
+      "id": "ev-015",
+      "at": "2026-12-11T10:45:40+09:00",
+      "type": "posting_discovered",
+      "posting_id": "ks-101228",
+      "source": "K-Startup 신규 게시글",
+      "expectation": null
+    },
+    {
+      "id": "ev-016",
+      "at": "2026-12-11T11:20:00+09:00",
+      "type": "posting_revised",
+      "posting_id": "wv-112589",
+      "source": "위비티 게시글 수정 감지",
+      "simulated": true,
+      "revision_patch": {
+        "apply_end": "2027-01-12",
+        "raw_text_append": "\n■ 변경 안내(2026.12.11): 작품 접수 마감이 2027년 1월 5일(화)에서 2027년 1월 12일(화) 23:59로 연장되었습니다."
+      },
+      "expectation": null
+    },
+    {
+      "id": "ev-017",
+      "at": "2026-12-11T13:00:00+09:00",
+      "type": "profile_updated",
+      "profile_id": "business",
+      "source": "사용자가 프로필을 사업자 명의로 전환",
+      "recheck_posting_ids": ["bz-128331", "wv-112650"],
+      "expectation": null
+    },
+    {
+      "id": "ev-018",
+      "at": "2026-12-11T15:10:00+09:00",
+      "type": "application_submitted",
+      "posting_id": "wv-112277",
+      "source": "사용자가 saaskr 어워드에 작품 공개를 마쳤다",
+      "expectation": null
+    },
+    {
+      "id": "ev-019",
+      "at": "2026-12-11T15:11:00+09:00",
+      "type": "posting_discovered",
+      "posting_id": "wv-112277",
+      "source": "위비티 재수집(같은 게시글)",
+      "expectation": null
+    }
+  ]
+}
