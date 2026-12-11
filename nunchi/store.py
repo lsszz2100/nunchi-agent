@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import difflib
 import json
 from datetime import date, datetime
 from pathlib import Path
@@ -65,6 +66,10 @@ class Store:
     # ---------------------------------------------------------------- postings
     def postings(self) -> Iterable[Posting]:
         return self._postings.values()
+
+    def base_posting(self, posting_id: str) -> Posting | None:
+        """개정(revision)을 적용하기 전의 원본 공고."""
+        return self._postings.get(posting_id)
 
     def posting(self, posting_id: str) -> Posting:
         posting = self._postings.get(posting_id)
@@ -132,6 +137,8 @@ class Store:
         self.state.setdefault("seen", {})[posting.id] = {
             "at": (at or datetime.now().astimezone()).isoformat(timespec="seconds"),
             "title_key": title_key(posting.title, posting.host),
+            "host": posting.host.lower().strip(),
+            "norm_title": normalize_title(posting.title),
         }
         self.save_state()
 
@@ -148,11 +155,23 @@ class Store:
                 if seen is not None and seen.mirror_of:
                     return seen.mirror_of
                 return seen_id
+            # 같은 주최·기관이 제목만 살짝 바꿔 다시 올린 경우(재공고·오탈자 수정)
+            same_host = info.get("host") == posting.host.lower().strip()
+            if same_host and info.get("norm_title"):
+                ratio = difflib.SequenceMatcher(None, normalize_title(posting.title), info["norm_title"]).ratio()
+                if ratio >= 0.92:
+                    return seen_id
         return None
 
     def record_decision(self, decision_payload: dict[str, Any]) -> None:
         self.state.setdefault("decisions", {})[decision_payload["event_id"]] = decision_payload["decision"]
         self.save_state()
+
+
+def normalize_title(title: str) -> str:
+    """제목 비교용 정규화: 공백·기호·연도 표기를 없앤다."""
+    cleaned = "".join(ch for ch in title.lower() if ch.isalnum())
+    return cleaned.replace("2026", "").replace("2027", "")
 
 
 def title_key(title: str, host: str) -> str:

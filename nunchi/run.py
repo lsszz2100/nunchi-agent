@@ -22,7 +22,8 @@ from typing import Any
 from langchain_core.callbacks import BaseCallbackHandler
 
 from .models import Decision, Event, Gate
-from .rules import PolicyInput, blocking_reason, decide, fit_score, prefilter, reconcile, verify_requirements
+from .rules import (PolicyInput, blocking_reason, decide, fit_score, prefilter, quotes_grounded, reconcile,
+                    verify_requirements)
 from .store import Store, today
 from .tools import ToolContext
 
@@ -272,9 +273,9 @@ def process_event(
     requirements = []
     if assessment:
         requirements, warnings = verify_requirements(assessment.requirements, posting.raw_text if posting else "")
+        raw = posting.raw_text if posting else ""
         citations = [
-            {"quote": r.quote, "verified": bool(r.note.find("인용문이 원문에서 확인되지 않아") < 0), "note": r.note}
-            for r in requirements
+            {"quote": r.quote, "verified": quotes_grounded(r.quote, raw), "note": r.note} for r in requirements
         ]
         assessment = assessment.model_copy(update={"requirements": requirements})
         if warnings:
@@ -304,7 +305,7 @@ def process_event(
     change: dict[str, str] = {}
     force_act = False
     if event.type == "posting_revised" and posting:
-        base_posting = store._postings.get(posting.id)
+        base_posting = store.base_posting(posting.id)
         if base_posting is not None and base_posting.apply_end != posting.apply_end:
             change = {"field": "apply_end", "from": base_posting.apply_end, "to": posting.apply_end}
             decision_name = "act"
