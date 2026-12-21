@@ -71,10 +71,12 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python -m nunchi.run replay          # summary of the 21 stored decisions
 python web/app.py                    # http://127.0.0.1:5057 dashboard
-pytest -q                            # 21 rule and verification tests
+pytest -q                            # 28 rule, verification and dashboard tests
 ```
 
 `data/runs/` holds 21 real run records. You can view the screens and records without a key.
+
+Filter stored cards at `GET /?decision=act&q=AI` by decision (`act|watch|hold|silent`) and/or case-insensitive title or organization search. On `/d/<run_key>`, choose **리포트 내보내기** to download the Markdown report from `GET /d/<run_key>/report.md`.
 
 **Artifacts** — [10-page handbook](docs/눈치_설명서_10p.pdf) · [3-minute demo video (2:29)](docs/눈치_시연영상_3분.mp4) · [quality gate checklist](docs/QA.md)
 

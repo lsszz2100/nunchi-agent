@@ -6,13 +6,15 @@
 
 from __future__ import annotations
 
+import html
 import json
+import re
 import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
 
-from flask import Flask, abort, jsonify, render_template, request
+from flask import Flask, Response, abort, jsonify, render_template, request
 
 ROOT = Path(__file__).resolve().parent.parent
 RUNS = ROOT / "data" / "runs"
@@ -60,6 +62,8 @@ def load_runs() -> list[dict]:
         payload = _read(path)
         if not payload or "decision" not in payload:
             continue
+        if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", payload.get("run_id") or ""):
+            continue
         payload["_order"] = (order.get(payload.get("event_id", ""), 99), payload.get("posting_title", ""))
         payload["_path"] = path.name
         rows.append(payload)
@@ -91,6 +95,7 @@ def view(run: dict, postings: dict[str, dict], events: list[dict]) -> dict:
         "ddday": dday,
         "portal": posting.get("portal", ""),
         "host": posting.get("host", ""),
+        "organizer": posting.get("organizer", ""),
         "url": posting.get("url", ""),
         "contact": posting.get("contact", ""),
         "apply_end": posting.get("apply_end", ""),
@@ -116,13 +121,6 @@ def dashboard(selected: str | None = None):
     profiles = load_profiles()
     runs = [view(r, postings, events) for r in load_runs()]
 
-    if selected:
-        current = next((r for r in runs if r["run_id"] == selected), None)
-    else:
-        current = next((r for r in runs if r["decision"] == "act"), runs[0] if runs else None)
-    if current is None:
-        abort(404)
-
     stats = {
         "total": len(runs),
         "act": sum(1 for r in runs if r["decision"] == "act"),
@@ -134,7 +132,24 @@ def dashboard(selected: str | None = None):
         "pending": sum(1 for r in runs if r["approval"].get("status") == "pending"),
         "calls": sum(int(r.get("llm_calls") or 0) for r in runs),
     }
-    profile = profiles.get(current["profile_id"], next(iter(profiles.values()), {}))
+    kind = request.args.get("decision", request.args.get("f", ""))
+    if kind not in DECISION_LABEL:
+        kind = ""
+    q = request.args.get("q", "").strip()
+    needle = q.casefold()
+    runs = [
+        r for r in runs
+        if (not kind or r["decision"] == kind)
+        and any(needle in (r.get(field) or "").casefold()
+                for field in ("posting_title", "host", "organizer"))
+    ]
+    if selected:
+        current = next((r for r in runs if r["run_id"] == selected), None)
+        if current is None:
+            abort(404)
+    else:
+        current = next((r for r in runs if r["decision"] == "act"), runs[0] if runs else None)
+    profile = profiles.get((current or {}).get("profile_id"), next(iter(profiles.values()), {}))
     today = datetime.now().astimezone()
     weekday = "월화수목금토일"[today.weekday()]
     return render_template(
@@ -145,14 +160,15 @@ def dashboard(selected: str | None = None):
         profile=profile,
         profiles=profiles,
         today=f"{today.year}년 {today.month}월 {today.day}일 {weekday}요일",
-        filter=request.args.get("f", "all"),
+        labels=DECISION_LABEL,
+        kind=kind,
+        q=q,
+        filters={k: v for k, v in {"decision": kind, "q": q}.items() if v},
     )
 
 
 def _clean_body(text: str) -> str:
     """도구 결과의 repr 껍데기(content=..., name=..., id=...)를 벗겨 읽기 좋게 만든다."""
-    import re
-
     text = re.sub(r"^content=", "", text)
     text = re.sub(r"\s*name='[^']*'\s*id='[^']*'\s*tool_call_id='[^']*'$", "", text)
     text = re.sub(r"\s*name='[^']*'\s*id='[^']*'$", "", text)
@@ -172,8 +188,61 @@ def decision(run_key: str):
     return dashboard(run_key)
 
 
+def _md(value: str | None) -> str:
+    text = " ".join((value or "").split()) or "—"
+    return re.sub(r"([\\|`*_{}\[\]~#])", r"\\\1", html.escape(text, quote=False))
+
+
+def _stored_run(run_key: str) -> dict:
+    run = next((r for r in load_runs() if r["run_id"] == run_key), None)
+    if run is None:
+        abort(404)
+    return run
+
+
+@app.get("/d/<run_key>/report.md")
+def report(run_key: str):
+    run = _stored_run(run_key)
+    row = view(run, load_postings(), load_events())
+    change = row.get("change", {})
+    deadline = change["to"] if change.get("field") == "apply_end" else row["apply_end"]
+    lines = [
+        f"# {_md(row['posting_title'] or row.get('headline'))}", "",
+        f"- 주최: {_md(row['host'])}",
+        f"- 주관: {_md(row['organizer'])}",
+        f"- 마감: {_md(deadline + ' ' + row['apply_end_time'])}",
+        f"- 판단: {_md(row['label'])}",
+        f"- 자격: {_md(row['elig_label'])}",
+        f"- 이유: {_md(row.get('reason'))}", "",
+        "## 관문", "", "| 관문 | 결과 | 상세 | 근거 |", "| --- | --- | --- | --- |",
+    ]
+    for gate in row["gates"]:
+        cells = [_md(gate.get(k)) for k in ("label", "glabel", "detail", "evidence")]
+        lines.append("| " + " | ".join(cells) + " |")
+    lines.extend(["", "## 자격 요건", ""])
+    for req in row.get("requirements", []):
+        lines.append(f"- {_md(req.get('question'))} ({_md(req.get('satisfied'))})"
+                     f" · “{_md(req.get('quote'))}”")
+    if not row.get("requirements"):
+        lines.append("없음")
+    lines.extend(["", "## 인용", ""])
+    for cite in row.get("citations", []):
+        status = "검증됨" if cite.get("verified") else "미확인"
+        lines.append(f"- “{_md(cite.get('quote'))}” ({status})")
+    if not row.get("citations"):
+        lines.append("없음")
+    lines.extend(["", "## 다음 행동", "",
+                  f"- {_md(row.get('next_action') or row.get('headline'))}",
+                  f"- 승인 상태: {_md(row['approval'].get('status'))}"])
+    return Response("\n".join(lines) + "\n", content_type="text/markdown; charset=utf-8", headers={
+        "Content-Disposition": f'attachment; filename="nunchi-{run_key}.md"',
+        "X-Content-Type-Options": "nosniff",
+    })
+
+
 @app.get("/trace/<run_key>")
 def trace(run_key: str):
+    run = _stored_run(run_key)
     path = ROOT / "data" / "traces" / f"{run_key}.jsonl"
     rows = []
     if path.exists():
@@ -194,8 +263,6 @@ def trace(run_key: str):
             if row.get("kind") == "model_reply" and not body and not tools:
                 continue
             rows.append({**row, "body": body})
-    runs = {r["run_id"]: r for r in load_runs()}
-    run = runs.get(run_key)
     return render_template("trace.html", rows=rows, run=run, run_key=run_key)
 
 
@@ -209,12 +276,15 @@ def posting(posting_id: str):
 
 @app.post("/api/decide")
 def api_decide():
-    payload = request.get_json(force=True, silent=True) or {}
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify(ok=False, error="JSON 객체 필요"), 400
     run_key = payload.get("run_key", "")
     action = payload.get("action")
     reason = payload.get("reason", "")
-    if not run_key or action not in {"approve", "reject"}:
+    if not isinstance(reason, str) or "\x00" in reason or action not in ("approve", "reject") or not run_key:
         return jsonify({"ok": False, "error": "run_key/action 필요"}), 400
+    _stored_run(run_key)
     cmd = [sys.executable, "-m", "nunchi.run", "decide", run_key]
     cmd += ["--approve"] if action == "approve" else ["--reject", "--reason", reason or "보내지 않음"]
     proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, timeout=600)

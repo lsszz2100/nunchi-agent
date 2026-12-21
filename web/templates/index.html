@@ -39,17 +39,20 @@
   <div class="panel">
     <div class="list-head">
       <span class="t">사서함</span>
-      <div class="filters">
-        <a class="{{ 'on' if filter == 'all' }}" href="/?f=all">전체</a>
-        <a class="{{ 'on' if filter == 'act' }}" href="/?f=act">개입</a>
-        <a class="{{ 'on' if filter == 'hold' }}" href="/?f=hold">확인</a>
-        <a class="{{ 'on' if filter == 'silent' }}" href="/?f=silent">침묵</a>
-      </div>
+      <form method="get" action="/" style="display:flex;gap:4px;flex-wrap:wrap">
+        <select name="decision" aria-label="판단">
+          <option value="">전체</option>
+          {% for key, label in labels.items() %}
+          <option value="{{ key }}"{% if kind == key %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+        <input type="search" name="q" size="12" placeholder="공고명·기관" aria-label="공고명·기관" value="{{ q }}">
+        <button type="submit">검색</button>
+      </form>
     </div>
     <div class="rows">
       {% for run in runs %}
-        {% if filter == 'all' or run.decision == filter %}
-        <a class="row {{ 'on' if run.run_id == current.run_id }}" href="/d/{{ run.run_id }}">
+        <a class="row {{ 'on' if run.run_id == current.run_id }}" href="{{ url_for('decision', run_key=run.run_id, **filters) }}">
           <span class="badge {{ run.dclass }}">{{ run.label }}</span>
           <div class="row-main">
             <div class="row-title">{{ run.posting_title or run.headline }}</div>
@@ -64,11 +67,13 @@
           </div>
           {% if run.elig_label %}<span class="badge {{ run.elig_class }}">{{ run.elig_label }}</span>{% endif %}
         </a>
-        {% endif %}
+      {% else %}
+        <p class="sub">검색 결과가 없습니다. <a href="/">전체 보기</a></p>
       {% endfor %}
     </div>
   </div>
 
+  {% if current %}
   <article class="panel">
     <div class="detail">
       <div class="detail-head">
@@ -195,23 +200,27 @@
           실행 기록 {{ current.trace_steps }}단계 · 모델 호출 {{ current.llm_calls }}회{% if current.elapsed_s %} · {{ current.elapsed_s }}초{% endif %}
           {% if current.policy_decision %}· 규칙 판단 {{ current.policy_decision }} / 에이전트 판단 {{ current.agent_decision or '—' }}{% endif %}
         </span>
+        <a href="/d/{{ current.run_id }}/report.md">리포트 내보내기</a>
         <a href="/trace/{{ current.run_id }}">추적 열기 →</a>
       </div>
     </div>
   </article>
+{% endif %}
 </section>
 
+{% if current %}
 <script>
 async function decide(action) {
   const reason = action === 'reject' ? prompt('거절 사유를 남겨 주세요', '메일은 내가 직접 보낼게.') : '';
   if (action === 'reject' && reason === null) return;
   const res = await fetch('/api/decide', {
     method: 'POST', headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({run_key: '{{ current.run_id }}', action, reason})
+    body: JSON.stringify({run_key: {{ current.run_id|tojson }}, action, reason})
   });
   const data = await res.json();
   alert(data.ok ? '반영했습니다.' : ('실패: ' + (data.error || '')));
   location.reload();
 }
 </script>
+{% endif %}
 {% endblock %}

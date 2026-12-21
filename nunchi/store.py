@@ -176,8 +176,7 @@ def normalize_title(title: str) -> str:
 
 def title_key(title: str, host: str) -> str:
     """공고 제목·기관을 비교 가능한 키로 만든다(공백·기호·연도 표기 제거)."""
-    cleaned = "".join(ch for ch in title.lower() if ch.isalnum())
-    cleaned = cleaned.replace("2026", "").replace("2027", "")
+    cleaned = normalize_title(title)
     return f"{host.lower()}::{cleaned[:64]}"
 
 
