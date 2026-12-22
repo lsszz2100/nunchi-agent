@@ -161,3 +161,9 @@ tests/          규칙 엔진 테스트
 - 공고 데이터: 각 포털(기업마당·위비티·K-Startup·소상공인24)의 공개 공고를 2026-12-11에
   발췌 수집. 원문 권리는 각 기관에 있습니다. 판정에는 저장된 스냅샷만 사용합니다.
 - 폰트: Pretendard (SIL Open Font License)
+
+## 11. Railway 배포
+
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/QOy5pf?utm_medium=integration&utm_source=button&utm_campaign=nunchi-agent)
+
+Railway 템플릿은 Flask 대시보드와 저장된 실행 기록 21건을 함께 배포합니다. 키 없이 바로 볼 수 있고, 새 에이전트 배치를 돌릴 때만 `GEMINI_API_KEY`(또는 `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`)를 넣으면 됩니다. 자세한 절차: [docs/RAILWAY.md](docs/RAILWAY.md)

@@ -144,3 +144,9 @@ tests/          rule engine tests
 - Code: MIT
 - Notice data: public notices from each portal (Bizinfo, WibeeT, K-Startup, Soshin 24) excerpted on 2026-12-11. Rights in the original text belong to each institution. Judgments use only the stored snapshot.
 - Font: Pretendard (SIL Open Font License)
+
+## 11. Deploy on Railway
+
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/QOy5pf?utm_medium=integration&utm_source=button&utm_campaign=nunchi-agent)
+
+The Railway template ships the Flask dashboard together with the 21 stored run records — no API key is needed to browse. Add `GEMINI_API_KEY` (or `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`) only if you want to run new agent batches. Step-by-step guide: [docs/RAILWAY.md](docs/RAILWAY.md).
