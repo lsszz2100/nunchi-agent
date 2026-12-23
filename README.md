@@ -147,6 +147,6 @@ tests/          rule engine tests
 
 ## 11. Deploy on Railway
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/QOy5pf?utm_medium=integration&utm_source=button&utm_campaign=nunchi-agent)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nunchi-agent?utm_medium=integration&utm_source=button&utm_campaign=nunchi-agent)
 
 The Railway template ships the Flask dashboard together with the 21 stored run records — no API key is needed to browse. Add `GEMINI_API_KEY` (or `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`) only if you want to run new agent batches. Step-by-step guide: [docs/RAILWAY.md](docs/RAILWAY.md).

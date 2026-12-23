@@ -1,12 +1,12 @@
 # Railway에 Nunchi Agent 배포하기
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/QOy5pf?utm_medium=integration&utm_source=button&utm_campaign=nunchi-agent)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nunchi-agent?utm_medium=integration&utm_source=button&utm_campaign=nunchi-agent)
 
 Nunchi Agent(눈치)는 Flask 대시보드(`web/app.py`)와 저장된 실행 기록 21건(`data/runs/`)을 함께 담은 템플릿으로 Railway에 한 번에 배포할 수 있습니다. API 키 없이도 대시보드와 기록을 바로 볼 수 있습니다.
 
 ## 1. 원클릭 배포
 
-1. 위 **Deploy on Railway** 버튼을 누르거나 <https://railway.com/deploy/QOy5pf> 를 엽니다.
+1. 위 **Deploy on Railway** 버튼을 누르거나 <https://railway.com/deploy/nunchi-agent> 를 엽니다.
 2. 템플릿에 들어 있는 `nunchi-agent` 서비스를 확인합니다.
    - 소스: <https://github.com/lsszz2100/nunchi-agent>
    - HTTP 포트: `5057` (`PORT` 변수와 HTTP 프록시 대상 포트가 같습니다)
@@ -49,7 +49,7 @@ python web/app.py          # http://127.0.0.1:5057
 
 ## 5. 템플릿 요약
 
-- 템플릿 URL: <https://railway.com/deploy/QOy5pf>
+- 템플릿 URL: <https://railway.com/deploy/nunchi-agent>
 - 템플릿 편집: <https://railway.com/workspace/templates/a1e8bfb0-1f9d-426b-ba1c-32fa07f48f1d>
 - 아이콘: `docs/img/nunchi-icon.svg` (1:1, 투명 배경)
 - 라이선스: MIT — 저장소의 [LICENSE](../LICENSE) 참고

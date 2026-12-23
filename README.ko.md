@@ -164,6 +164,6 @@ tests/          규칙 엔진 테스트
 
 ## 11. Railway 배포
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/QOy5pf?utm_medium=integration&utm_source=button&utm_campaign=nunchi-agent)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nunchi-agent?utm_medium=integration&utm_source=button&utm_campaign=nunchi-agent)
 
 Railway 템플릿은 Flask 대시보드와 저장된 실행 기록 21건을 함께 배포합니다. 키 없이 바로 볼 수 있고, 새 에이전트 배치를 돌릴 때만 `GEMINI_API_KEY`(또는 `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`)를 넣으면 됩니다. 자세한 절차: [docs/RAILWAY.md](docs/RAILWAY.md)
