@@ -1,10 +1,12 @@
 # 눈치 (Nunchi) — 지원사업·공모전 자격 판정 비서
 
-[English](README.md) · **한국어**
+[English](README.md) · **한국어** · [日本語](README.ja.md) · [简体中文](README.zh.md)
 
 > 매번 묻지 않아도 알아채고, 말해야 할 때만 말하고, 다음 단계까지 준비해 두는 개인 에이전트.
 
 **2026 LangChain Personal Agent Hackathon 출품작** · LangChain `deepagents` 기반
+
+[![CI](https://github.com/lsszz2100/nunchi-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/lsszz2100/nunchi-agent/actions/workflows/ci.yml)
 
 ---
 
@@ -76,8 +78,9 @@
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python -m nunchi.run replay          # 저장된 결정 21건 요약
+python -m nunchi.evaluate            # 정답셋 대조: 저장된 21건 vs 손 라벨 (LLM 0회)
 python web/app.py                    # http://127.0.0.1:5057 대시보드
-pytest -q                            # 규칙·검증·대시보드 테스트 28개
+pytest -q                            # 규칙·검증·대시보드·평가 테스트 36개
 ```
 
 `data/runs/`에 실제 실행 기록 21건이 들어 있습니다. 키 없이도 화면과 기록을 그대로 볼 수 있습니다.
@@ -86,7 +89,29 @@ pytest -q                            # 규칙·검증·대시보드 테스트 28
 
 **산출물** — [10쪽 설명서](docs/눈치_설명서_10p.pdf) · [3분 시연 영상(2:29)](docs/눈치_시연영상_3분.mp4) · [품질 게이트 점검표](docs/QA.md)
 
-## 5. 직접 돌리기 (API 키 필요)
+## 5. 정답셋 평가 (API 키 없이)
+
+저장된 실행 기록 21건을 손으로 라벨링한 작은 정답셋과 대조합니다:
+[`data/gold/eligibility-2026-12-11.jsonl`](data/gold/eligibility-2026-12-11.jsonl) — 실행마다 한 줄 JSON으로 기대 결정, 기대 자격(자격 판정에 이르는 건만), 막아야 하는 관문, 한 줄 사유를 적었습니다.
+
+```bash
+python -m nunchi.evaluate            # 텍스트 리포트
+python -m nunchi.evaluate --json     # JSON 리포트(스크립트용)
+python -m nunchi.evaluate --strict   # 100% 미만이면 종료 코드 1
+python -m nunchi.run eval            # 본 CLI로 같은 검사
+```
+
+| 점검 | 저장된 기록 결과 |
+| --- | --- |
+| 결정(`act` · `watch` · `hold` · `silent`) | 21 / 21 |
+| 자격(자격 판정에 이르는 8건) | 7 / 8 |
+| 관문에서 침묵한 건의 차단 관문 | 12 / 12 |
+| 모델 호출 0회로 침묵한 관문 건 | 12 / 12 |
+| 공고 원문에서 확인된 인용문 | 16 / 16 |
+
+한 건의 불일치는 일부러 그대로 둡니다. `ev-007`은 기록에서 자격이 `ineligible`로 다시 계산됐지만(실물 프로토타입 제출이 온라인 전용 제약과 충돌) 결정은 질문 1개를 위한 `hold`이고, 검토자 라벨은 `needs_check`입니다. 평가는 JSON만 읽고 모델을 부르지 않으므로 키 없이 CI와 포크에서도 돕니다.
+
+## 6. 직접 돌리기 (API 키 필요)
 
 ```bash
 export GEMINI_API_KEY=...            # 또는 OPENAI_API_KEY / ANTHROPIC_API_KEY
@@ -100,7 +125,7 @@ python -m nunchi.run decide ev-007-f1 --reject --reason "내가 직접 보낼게
 - **메일 발송은 로컬 아웃박스 파일로만 기록됩니다.** 실제로 외부에 메일이 나가지 않습니다
   (데모에서 실제 회사에 메일을 보내지 않기 위한 의도적 제한).
 
-## 6. 데이터
+## 7. 데이터
 
 - `data/postings.json` — **실제 공고 15건**(같은 사업의 다른 포털 게시 1건 포함). 2026-12-11 10:40( KST)에 기업마당·위비티·
   K-Startup·소상공인24에서 수집한 스냅샷이며, 각 항목에 원문 URL과 발췌 원문이 있습니다.
@@ -108,8 +133,9 @@ python -m nunchi.run decide ev-007-f1 --reject --reason "내가 직접 보낼게
   이미 신청한 건, 마감 변경, 프로필 전환 포함). `simulated: true` 표시가 붙은 1건은
   변경 감지 동작을 보여 주기 위한 시뮬레이션입니다.
 - `data/profile.json` — 프로필 2종(개인 / 사업자). 이름·지역은 예제용으로 바꾼 값입니다.
+- `data/gold/eligibility-2026-12-11.jsonl` — `nunchi.evaluate`가 쓰는 손 라벨 기대값 21줄.
 
-## 7. 실행 기록 (핵심 5건 + 나머지)
+## 8. 실행 기록 (핵심 5건 + 나머지)
 
 | 실행 | 장면 | 결정 | 근거 |
 | --- | --- | --- | --- |
@@ -124,7 +150,7 @@ python -m nunchi.run decide ev-007-f1 --reject --reason "내가 직접 보낼게
 
 전체 21건 · 모델 호출 92회 · 그중 12건은 모델 호출 없이 침묵.
 
-## 8. 알려진 한계
+## 9. 알려진 한계
 
 1. **수집은 배치 재생입니다.** 실제 포털 크롤러 대신 2026-12-11 스냅샷을 이벤트로 재생합니다
    (대회 규정이 '로컬 이벤트 재생'도 인정). 크롤러를 붙이면 같은 파이프라인이 그대로 돕니다.
@@ -134,35 +160,35 @@ python -m nunchi.run decide ev-007-f1 --reject --reason "내가 직접 보낼게
    기본 모델은 `gemini-3.5-flash-lite`입니다. 판정 정확도는 상위 모델보다 낮고, 기록마다 모델명을 남겼습니다.
 4. **생성 문장의 오타.** 한 사례에서 에이전트가 만든 메일 초안에 오타가 있었습니다
    (`플레이스토어` → 깨진 표기). 판정에는 영향이 없지만 초안은 사람이 확인해야 합니다.
-5. **평가 자동화 없음.** 자격 판정의 정답셋을 만들지 않았습니다. 다음 단계로 공고 100건
-   라벨링 후 정밀도/재현율을 재는 것이 가장 값어치 있는 개선입니다.
+5. **정답셋이 아직 작습니다.** `python -m nunchi.evaluate`가 저장된 21건을 손 라벨과 대조하므로 이 스냅샷의 회귀는 잡지만 벤치마크는 아닙니다. 공고 100건 이상을 라벨링해 정밀도/재현율을 재는 것이 다음 단계입니다.
 
-## 9. 저장소 구조
+## 10. 저장소 구조
 
 ```
 nunchi/
   agent.py      Deep Agents 조립(서브에이전트·권한·승인·메모리)
   run.py        이벤트 실행기 + 승인/거절 CLI + 실행 기록(JSONL)
   rules.py      규칙 관문 · 인용 검증 · 판정-근거 일치 검사
+  evaluate.py   정답셋 평가(결정·자격·관문·인용) — LLM 없음
   tools.py      에이전트 도구(읽기 전용 위주, 승인 대상 send_email)
   audit.py      에이전트가 판정을 남기지 않았을 때의 폴백 심사
   store.py      공고·프로필·장부·개정 관리
   models.py     데이터 스키마(Posting·Profile·Assessment·Decision)
 web/            대시보드(Flask + Jinja, 화면은 기록만 읽음)
-data/           실제 공고 스냅샷 · 이벤트 · 실행 기록 · 추적 로그
+data/           실제 공고 스냅샷 · 이벤트 · 실행 기록 · 추적 로그 · 정답 라벨
 docs/           10쪽 설명서(PDF) · 지원 원칙
 skills/         Deep Agents 스킬 2종
-tests/          규칙 엔진 테스트
+tests/          규칙 엔진 · 검증 · 대시보드 · 평가 테스트
 ```
 
-## 10. 라이선스·출처
+## 11. 라이선스·출처
 
 - 코드: MIT
 - 공고 데이터: 각 포털(기업마당·위비티·K-Startup·소상공인24)의 공개 공고를 2026-12-11에
   발췌 수집. 원문 권리는 각 기관에 있습니다. 판정에는 저장된 스냅샷만 사용합니다.
 - 폰트: Pretendard (SIL Open Font License)
 
-## 11. Railway 배포
+## 12. Railway 배포
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nunchi-agent?utm_medium=integration&utm_source=button&utm_campaign=nunchi-agent)
 

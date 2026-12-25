@@ -1,10 +1,12 @@
 # Nunchi (눈치) — a grant and competition eligibility assistant
 
-**English** · [한국어](README.ko.md)
+**English** · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh.md)
 
 > A personal agent that notices without being asked, speaks only when it should, and has the next step ready.
 
 **Entry for the 2026 LangChain Personal Agent Hackathon** · built on LangChain `deepagents`
+
+[![CI](https://github.com/lsszz2100/nunchi-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/lsszz2100/nunchi-agent/actions/workflows/ci.yml)
 
 ---
 
@@ -70,8 +72,9 @@ mailbox event
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python -m nunchi.run replay          # summary of the 21 stored decisions
+python -m nunchi.evaluate            # gold-set check: 21 runs against hand labels (0 LLM calls)
 python web/app.py                    # http://127.0.0.1:5057 dashboard
-pytest -q                            # 28 rule, verification and dashboard tests
+pytest -q                            # 36 rule, verification, dashboard and evaluation tests
 ```
 
 `data/runs/` holds 21 real run records. You can view the screens and records without a key.
@@ -80,7 +83,29 @@ Filter stored cards at `GET /?decision=act&q=AI` by decision (`act|watch|hold|si
 
 **Artifacts** — [10-page handbook](docs/눈치_설명서_10p.pdf) · [3-minute demo video (2:29)](docs/눈치_시연영상_3분.mp4) · [quality gate checklist](docs/QA.md)
 
-## 5. Running it yourself (API key required)
+## 5. Gold-set evaluation (no API key)
+
+The 21 stored runs are scored against a small hand-labelled gold set:
+[`data/gold/eligibility-2026-12-11.jsonl`](data/gold/eligibility-2026-12-11.jsonl) — one JSON line per run with the expected decision, the expected eligibility (where an eligibility judgment applies), the gate that should block, and a one-line reason.
+
+```bash
+python -m nunchi.evaluate            # text report
+python -m nunchi.evaluate --json     # JSON report (for scripts)
+python -m nunchi.evaluate --strict   # exit 1 when anything is below 100%
+python -m nunchi.run eval            # the same check through the main CLI
+```
+
+| Check | Result on the shipped records |
+| --- | --- |
+| Decision (`act` · `watch` · `hold` · `silent`) | 21 / 21 |
+| Eligibility (the 8 records that reach an eligibility judgment) | 7 / 8 |
+| Blocking gate on gate-silent runs | 12 / 12 |
+| Gate-silent runs that used zero model calls | 12 / 12 |
+| Citation quotes grounded in the notice text | 16 / 16 |
+
+The one disagreement is left visible on purpose: on `ev-007` the record reconciles eligibility to `ineligible` (the physical prototype conflicts with the online-only preference) while the decision stays `hold` to ask one question, and the reviewer label for eligibility is `needs_check`. The evaluation reads JSON only — no model is called, so it runs in CI and in forks without a key.
+
+## 6. Running it yourself (API key required)
 
 ```bash
 export GEMINI_API_KEY=...            # or OPENAI_API_KEY / ANTHROPIC_API_KEY
@@ -92,13 +117,14 @@ python -m nunchi.run decide ev-007-f1 --reject --reason "I will send it myself"
 - The model is chosen with `NUNCHI_PROVIDER` / `NUNCHI_MODEL`. On hitting a free-tier limit it switches automatically within `NUNCHI_MODEL_POOL`.
 - **Mail is only written to a local outbox file.** Nothing actually leaves the machine (a deliberate limit so the demo never mails a real company).
 
-## 6. Data
+## 7. Data
 
 - `data/postings.json` — **15 real notices** (including one cross-posted on another portal). A snapshot collected on 2026-12-11 10:40 KST from Bizinfo, WibeeT, K-Startup and Soshin 24, with the source URL and an excerpt for each item.
 - `data/events/batch-2026-12-11.json` — 19 mailbox events (the same notice on another portal, already-applied items, deadline changes, a profile switch). One event marked `simulated: true` demonstrates change detection.
 - `data/profile.json` — two profiles (individual / business). Names and regions are placeholders.
+- `data/gold/eligibility-2026-12-11.jsonl` — 21 hand-labelled expectations used by `nunchi.evaluate`.
 
-## 7. Run records (five key cases and the rest)
+## 8. Run records (five key cases and the rest)
 
 | Run | Scene | Decision | Basis |
 | --- | --- | --- | --- |
@@ -113,39 +139,40 @@ python -m nunchi.run decide ev-007-f1 --reject --reason "I will send it myself"
 
 21 cases in total · 92 model calls · 12 of them stayed silent with no model call.
 
-## 8. Known limits
+## 9. Known limits
 
 1. **Collection is batch replay.** Instead of live portal crawlers, the 2026-12-11 snapshot is replayed as events (the competition rules also accept local event replay). Attaching crawlers runs the same pipeline unchanged.
 2. **Two K-Startup summaries have no source text.** These are left as "needs confirmation" rather than judged. That is intended behaviour, but fetching the source would let more items be judged.
 3. **Free-tier model limits.** Daily request caps differ by model (500 for light models, 20 for top models), so the default model is `gemini-3.5-flash-lite`. Its accuracy is lower than the top models; the model name is recorded on every run.
 4. **Typos in generated text.** In one case the agent's mail draft contained a typo (a mangled `플레이스토어`). It did not affect the judgment, but drafts need a human read.
-5. **No evaluation automation.** There is no gold set for eligibility judgments. The most valuable next step is labelling 100 notices and measuring precision and recall.
+5. **The gold set is small.** `python -m nunchi.evaluate` scores the 21 stored runs against hand labels, which catches regressions on this snapshot but is not a benchmark. Labelling 100+ notices and reporting precision and recall remains the next step.
 
-## 9. Repository layout
+## 10. Repository layout
 
 ```
 nunchi/
   agent.py      Deep Agents assembly (subagents, permissions, approvals, memory)
   run.py        event runner + approve/reject CLI + run records (JSONL)
   rules.py      rule gate · quote verification · decision-evidence consistency
+  evaluate.py   gold-set evaluation (decision, eligibility, gates, citations) — no LLM
   tools.py      agent tools (mostly read-only; send_email behind approval)
   audit.py      fallback assessment when the agent leaves no judgment
   store.py      notices, profiles, ledger, revisions
   models.py     data schemas (Posting · Profile · Assessment · Decision)
 web/            dashboard (Flask + Jinja; the screens only read records)
-data/           real notice snapshots · events · run records · trace logs
+data/           real notice snapshots · events · run records · trace logs · gold labels
 docs/           10-page handbook (PDF) · application principles
 skills/         two Deep Agents skills
-tests/          rule engine tests
+tests/          rule engine, verification, dashboard and evaluation tests
 ```
 
-## 10. License and sources
+## 11. License and sources
 
 - Code: MIT
 - Notice data: public notices from each portal (Bizinfo, WibeeT, K-Startup, Soshin 24) excerpted on 2026-12-11. Rights in the original text belong to each institution. Judgments use only the stored snapshot.
 - Font: Pretendard (SIL Open Font License)
 
-## 11. Deploy on Railway
+## 12. Deploy on Railway
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nunchi-agent?utm_medium=integration&utm_source=button&utm_campaign=nunchi-agent)
 
