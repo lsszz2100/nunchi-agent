@@ -6,6 +6,7 @@
     python -m nunchi.run decide ev-008 --reject --reason "보내지 마"
     python -m nunchi.run decide ev-008 --approve
     python -m nunchi.run replay                   # 저장된 기록 확인
+    python -m nunchi.run eval                     # 정답셋 대조(LLM 0회)
 """
 
 from __future__ import annotations
@@ -667,6 +668,17 @@ def cmd_replay(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_eval(args: argparse.Namespace) -> int:
+    from .evaluate import main as evaluate_main
+
+    forwarded: list[str] = []
+    if args.json:
+        forwarded.append("--json")
+    if args.strict:
+        forwarded.append("--strict")
+    return evaluate_main(forwarded)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="nunchi")
     parser.add_argument("--events", default=str(ROOT / "data" / "events" / "batch-2026-12-11.json"))
@@ -696,6 +708,11 @@ def main(argv: list[str] | None = None) -> int:
 
     p_replay = sub.add_parser("replay", help="저장된 결정 기록 요약")
     p_replay.set_defaults(func=cmd_replay)
+
+    p_eval = sub.add_parser("eval", help="정답셋과 저장된 기록 대조(LLM 0회)")
+    p_eval.add_argument("--json", action="store_true", help="JSON으로 출력")
+    p_eval.add_argument("--strict", action="store_true", help="100%% 미만이면 종료 코드 1")
+    p_eval.set_defaults(func=cmd_eval)
 
     args = parser.parse_args(argv)
     return args.func(args)

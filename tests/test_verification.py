@@ -2,11 +2,8 @@
 
 from __future__ import annotations
 
-import pytest
-
 from nunchi.models import Assessment, Posting, Requirement
 from nunchi.rules import quotes_grounded, reconcile, verify_requirements
-from nunchi.store import title_key
 
 
 def test_reconcile_downgrades_inconsistent_needs_check() -> None:
