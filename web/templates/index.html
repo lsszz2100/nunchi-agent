@@ -37,16 +37,36 @@
 
 <section class="board">
   <div class="panel">
-    <div class="list-head">
-      <span class="t">사서함</span>
+    <div class="list-head" style="flex-wrap:wrap;gap:6px">
+      <span class="t">사서함 · 표시 {{ runs|length }}건 / 전체 {{ stats.total }}건</span>
+      <a href="{{ url_for('export_csv', **filters) }}">CSV 내보내기</a>
       <form method="get" action="/" style="display:flex;gap:4px;flex-wrap:wrap">
         <select name="decision" aria-label="판단">
           <option value="">전체</option>
           {% for key, label in labels.items() %}
-          <option value="{{ key }}"{% if kind == key %} selected{% endif %}>{{ label }}</option>
+          <option value="{{ key }}"{% if filters.decision == key %} selected{% endif %}>{{ label }}</option>
           {% endfor %}
         </select>
-        <input type="search" name="q" size="12" placeholder="공고명·기관" aria-label="공고명·기관" value="{{ q }}">
+        <input type="search" name="q" size="12" placeholder="공고명·기관" aria-label="공고명·기관" value="{{ filters.q }}">
+        <label>마감 임박
+          <select name="due">
+            <option value="">전체</option>
+            {% for days in [3, 7, 30] %}
+            <option value="{{ days }}"{% if filters.due == days %} selected{% endif %}>{{ days }}일 이내</option>
+            {% endfor %}
+            {% if filters.due is defined and filters.due not in [3, 7, 30] %}
+            <option value="{{ filters.due }}" selected>{{ filters.due }}일 이내</option>
+            {% endif %}
+          </select>
+        </label>
+        <label>정렬
+          <select name="sort">
+            <option value="">기본</option>
+            {% for key, label in [('due', '마감 임박순'), ('decision', '판단순'), ('title', '제목순')] %}
+            <option value="{{ key }}"{% if filters.sort == key %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </label>
         <button type="submit">검색</button>
       </form>
     </div>

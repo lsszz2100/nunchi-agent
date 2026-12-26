@@ -80,12 +80,13 @@ pip install -r requirements.txt
 python -m nunchi.run replay          # 저장된 결정 21건 요약
 python -m nunchi.evaluate            # 정답셋 대조: 저장된 21건 vs 손 라벨 (LLM 0회)
 python web/app.py                    # http://127.0.0.1:5057 대시보드
-pytest -q                            # 규칙·검증·대시보드·평가 테스트 36개
+pytest -q                            # 규칙·검증·대시보드·평가 테스트 57개
 ```
 
 `data/runs/`에 실제 실행 기록 21건이 들어 있습니다. 키 없이도 화면과 기록을 그대로 볼 수 있습니다.
 
 `GET /?decision=act&q=AI`에서 판단(`act|watch|hold|silent`)과 공고명·기관 검색(대소문자 구분 없음)을 각각 또는 함께 적용할 수 있습니다. `/d/<run_key>`에서 **리포트 내보내기**를 누르면 `GET /d/<run_key>/report.md`로 마크다운 리포트를 내려받습니다.
+마감 임박 필터 `due=N`(0~365일)과 정렬 `sort=due|decision|title`을 적용하고 `/export.csv`에서 같은 순서로 결과를 내려받을 수 있습니다.
 
 **산출물** — [10쪽 설명서](docs/눈치_설명서_10p.pdf) · [3분 시연 영상(2:29)](docs/눈치_시연영상_3분.mp4) · [품질 게이트 점검표](docs/QA.md)
 

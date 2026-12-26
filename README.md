@@ -74,12 +74,13 @@ pip install -r requirements.txt
 python -m nunchi.run replay          # summary of the 21 stored decisions
 python -m nunchi.evaluate            # gold-set check: 21 runs against hand labels (0 LLM calls)
 python web/app.py                    # http://127.0.0.1:5057 dashboard
-pytest -q                            # 36 rule, verification, dashboard and evaluation tests
+pytest -q                            # 57 rule, verification, dashboard and evaluation tests
 ```
 
 `data/runs/` holds 21 real run records. You can view the screens and records without a key.
 
 Filter stored cards at `GET /?decision=act&q=AI` by decision (`act|watch|hold|silent`) and/or case-insensitive title or organization search. On `/d/<run_key>`, choose **리포트 내보내기** to download the Markdown report from `GET /d/<run_key>/report.md`.
+Use `due=N` (0–365 days) to filter by upcoming deadline, choose `sort=due|decision|title`, and download the filtered results in that order from `/export.csv`.
 
 **Artifacts** — [10-page handbook](docs/눈치_설명서_10p.pdf) · [3-minute demo video (2:29)](docs/눈치_시연영상_3분.mp4) · [quality gate checklist](docs/QA.md)
 

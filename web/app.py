@@ -6,7 +6,9 @@
 
 from __future__ import annotations
 
+import csv
 import html
+import io
 import json
 import re
 import subprocess
@@ -75,7 +77,8 @@ def view(run: dict, postings: dict[str, dict], events: list[dict]) -> dict:
     posting = postings.get(run.get("posting_id") or "", {})
     event = next((e for e in events if e["id"] == run.get("event_id")), {})
     days = run.get("days_left")
-    if days is None:
+    if type(days) is not int:
+        days = None
         dday = ""
     elif days >= 0:
         dday = f"D-{days}"
@@ -88,6 +91,7 @@ def view(run: dict, postings: dict[str, dict], events: list[dict]) -> dict:
         artifacts.append({**art, "preview": body[:280] + ("…" if len(body) > 280 else "")})
     return {
         **run,
+        "days_left": days,
         "label": DECISION_LABEL.get(run["decision"], run["decision"]),
         "dclass": DECISION_CLASS.get(run["decision"], "b-neutral"),
         "elig_label": ELIG_LABEL.get(run.get("eligibility") or "", ""),
@@ -115,6 +119,79 @@ def view(run: dict, postings: dict[str, dict], events: list[dict]) -> dict:
     }
 
 
+def _filters() -> dict:
+    args = request.args
+    decision = args.get("decision", args.get("f"))
+    sort = args.get("sort")
+    raw = args.get("due", "")
+    due = int(raw) if re.fullmatch(r"[0-9]{1,3}", raw) else None
+    values = {
+        "decision": decision if decision in DECISION_LABEL else None,
+        "q": args.get("q", "").strip(),
+        "due": due if due is not None and due <= 365 else None,
+        "sort": sort if sort in ("due", "decision", "title") else None,
+    }
+    return {k: v for k, v in values.items() if v is not None and v != ""}
+
+
+def _due_key(run):
+    days = run.get("days_left")
+    return days if type(days) is int and days >= 0 else float("inf")
+
+
+def filter_runs(runs, decision="", q="", due=None, sort=""):
+    needle = q.casefold()
+    rows = [
+        r for r in runs
+        if (not decision or r["decision"] == decision)
+        and (due is None or _due_key(r) <= due)
+        and any(needle in (r.get(field) or "").casefold()
+                for field in ("posting_title", "host", "organizer"))
+    ]
+    # load_runs supplies the default order, retained for ties.
+    if sort == "due":
+        rows.sort(key=_due_key)
+    elif sort == "decision":
+        rank = {key: i for i, key in enumerate(DECISION_LABEL)}
+        rows.sort(key=lambda r: rank.get(r["decision"], len(rank)))
+    elif sort == "title":
+        rows.sort(key=lambda r: r.get("posting_title") or r.get("headline") or "")
+    return rows
+
+
+def _csv_cell(value):
+    text = "" if value is None else str(value)
+    if text.startswith(("=", "+", "-", "@", "\t", "\r", "\n")):
+        text = "'" + text
+    text = re.sub(r"\r\n?|\n", " ", text)
+    return text[:299] + "…" if len(text) > 300 else text
+
+
+@app.get("/export.csv")
+def export_csv():
+    postings, events = load_postings(), load_events()
+    runs = (view(r, postings, events) for r in load_runs())
+    output = io.StringIO(newline="")
+    output.write("\ufeff")
+    writer = csv.writer(output)
+    writer.writerow(["run_id", "판단", "자격", "공고명", "주최", "주관", "마감",
+                     "남은일수", "다음행동", "승인상태", "이유"])
+    for row in filter_runs(runs, **_filters()):
+        change = row.get("change") or {}
+        deadline = change.get("to") if change.get("field") == "apply_end" else row["apply_end"]
+        writer.writerow(map(_csv_cell, [
+            row["run_id"], row["label"], row["elig_label"],
+            row.get("posting_title") or row.get("headline"), row["host"], row["organizer"],
+            deadline, row["days_left"], row.get("next_action") or row.get("headline"),
+            row.get("approval", {}).get("status"), row.get("reason"),
+        ]))
+    filename = datetime.now().astimezone().strftime("nunchi-runs-%Y%m%d-%H%M.csv")
+    return Response(output.getvalue(), content_type="text/csv; charset=utf-8", headers={
+        "Content-Disposition": f'attachment; filename="{filename}"',
+        "X-Content-Type-Options": "nosniff",
+    })
+
+
 def dashboard(selected: str | None = None):
     events = load_events()
     postings = load_postings()
@@ -132,17 +209,8 @@ def dashboard(selected: str | None = None):
         "pending": sum(1 for r in runs if r["approval"].get("status") == "pending"),
         "calls": sum(int(r.get("llm_calls") or 0) for r in runs),
     }
-    kind = request.args.get("decision", request.args.get("f", ""))
-    if kind not in DECISION_LABEL:
-        kind = ""
-    q = request.args.get("q", "").strip()
-    needle = q.casefold()
-    runs = [
-        r for r in runs
-        if (not kind or r["decision"] == kind)
-        and any(needle in (r.get(field) or "").casefold()
-                for field in ("posting_title", "host", "organizer"))
-    ]
+    filters = _filters()
+    runs = filter_runs(runs, **filters)
     if selected:
         current = next((r for r in runs if r["run_id"] == selected), None)
         if current is None:
@@ -161,9 +229,7 @@ def dashboard(selected: str | None = None):
         profiles=profiles,
         today=f"{today.year}년 {today.month}월 {today.day}일 {weekday}요일",
         labels=DECISION_LABEL,
-        kind=kind,
-        q=q,
-        filters={k: v for k, v in {"decision": kind, "q": q}.items() if v},
+        filters=filters,
     )
 
 

@@ -74,12 +74,13 @@ pip install -r requirements.txt
 python -m nunchi.run replay          # 已保存 21 条决定的摘要
 python -m nunchi.evaluate            # 答案集对照：21 条存储记录 vs 人工标签（0 次 LLM 调用）
 python web/app.py                    # http://127.0.0.1:5057 仪表盘
-pytest -q                            # 规则、校验、仪表盘与评估测试 36 个
+pytest -q                            # 规则、校验、仪表盘与评估测试 57 个
 ```
 
 `data/runs/` 里是 21 条真实运行记录。没有 key 也能直接查看页面和记录。
 
 在 `GET /?decision=act&q=AI` 可以按决定（`act|watch|hold|silent`）和/或公告名称、机构搜索（不区分大小写）筛选，也可以组合使用。在 `/d/<run_key>` 点击 **리포트 내보내기**，即可从 `GET /d/<run_key>/report.md` 下载 Markdown 报告。
+用 `due=N`（0 至 365 天）筛选即将截止的公告，用 `sort=due|decision|title` 排序，再从 `/export.csv` 按当前顺序导出筛选结果。
 
 **产物** — [10 页说明书](docs/눈치_설명서_10p.pdf) · [3 分钟演示视频（2:29）](docs/눈치_시연영상_3분.mp4) · [质量闸门检查表](docs/QA.md)
 
