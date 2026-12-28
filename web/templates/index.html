@@ -40,6 +40,7 @@
     <div class="list-head" style="flex-wrap:wrap;gap:6px">
       <span class="t">사서함 · 표시 {{ runs|length }}건 / 전체 {{ stats.total }}건</span>
       <a href="{{ url_for('export_csv', **filters) }}">CSV 내보내기</a>
+      <a href="{{ url_for('export_ics', **filters) }}">마감 캘린더(.ics)</a>
       <form method="get" action="/" style="display:flex;gap:4px;flex-wrap:wrap">
         <select name="decision" aria-label="판단">
           <option value="">전체</option>
@@ -221,6 +222,7 @@
           {% if current.policy_decision %}· 규칙 판단 {{ current.policy_decision }} / 에이전트 판단 {{ current.agent_decision or '—' }}{% endif %}
         </span>
         <a href="/d/{{ current.run_id }}/report.md">리포트 내보내기</a>
+        {% if current.apply_end %}<a href="/d/{{ current.run_id }}/calendar.ics">캘린더(.ics)</a>{% endif %}
         <a href="/trace/{{ current.run_id }}">추적 열기 →</a>
       </div>
     </div>

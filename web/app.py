@@ -13,7 +13,7 @@ import json
 import re
 import subprocess
 import sys
-from datetime import datetime
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from flask import Flask, Response, abort, jsonify, render_template, request
@@ -304,6 +304,139 @@ def report(run_key: str):
         "Content-Disposition": f'attachment; filename="nunchi-{run_key}.md"',
         "X-Content-Type-Options": "nosniff",
     })
+
+
+# ------------------------------------------------------------------ 캘린더(.ics)
+def _ics_escape(value) -> str:
+    """RFC 5545 TEXT escaping: backslash, semicolon, comma and line breaks."""
+    text = "" if value is None else str(value)
+    return (text.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,")
+            .replace("\r\n", "\n").replace("\r", "\n").replace("\n", "\\n"))
+
+
+def _ics_fold(line: str) -> str:
+    """Fold a content line at 75 octets without splitting a UTF-8 character."""
+    out, current, size, limit = [], "", 0, 75
+    for ch in line:
+        width = len(ch.encode("utf-8"))
+        if size + width > limit:
+            out.append(current)
+            current, size, limit = " ", 1, 74
+        current += ch
+        size += width
+    out.append(current)
+    return "\r\n".join(out)
+
+
+def _deadline_value(row: dict) -> str:
+    """The effective deadline: a detected extension wins over the notice snapshot."""
+    change = row.get("change") or {}
+    if change.get("field") == "apply_end" and change.get("to"):
+        return str(change["to"])
+    return str(row.get("apply_end") or "")
+
+
+def _deadline_date(row: dict) -> date | None:
+    raw = _deadline_value(row)
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
+        return None
+    try:
+        return date.fromisoformat(raw)
+    except ValueError:
+        return None
+
+
+def _ics_eligible(row: dict) -> bool:
+    """Calendar entries are deadlines that still ask for action."""
+    if row.get("decision") == "silent":
+        return False
+    days = row.get("days_left")
+    if type(days) is int and days < 0:
+        return False
+    return _deadline_date(row) is not None
+
+
+def _ics_event(row: dict, stamp: str) -> list[str]:
+    day = _deadline_date(row)
+    if day is None:
+        return []
+    title = row.get("posting_title") or row.get("headline") or row["run_id"]
+    deadline = day.isoformat() + (f" {row['apply_end_time']}" if row.get("apply_end_time") else "")
+    details = [
+        f"판단: {row.get('label') or row.get('decision')}",
+        f"자격: {row.get('elig_label') or '—'}",
+        f"마감: {deadline}",
+    ]
+    if row.get("host"):
+        details.append(f"주최: {row['host']}")
+    if row.get("reason"):
+        details.append(f"이유: {row['reason']}")
+    details.append(f"다음 행동: {row.get('next_action') or row.get('headline') or '—'}")
+    url = re.sub(r"[\r\n]", "", str(row.get("url") or "")).strip()
+    if url:
+        details.append(f"공고: {url}")
+    summary = f"[눈치] {title} 마감"
+    lines = [
+        "BEGIN:VEVENT",
+        f"UID:{row['run_id']}@nunchi-agent",
+        f"DTSTAMP:{stamp}",
+        f"DTSTART;VALUE=DATE:{day:%Y%m%d}",
+        f"DTEND;VALUE=DATE:{day + timedelta(days=1):%Y%m%d}",
+        f"SUMMARY:{_ics_escape(summary)}",
+        f"DESCRIPTION:{_ics_escape(chr(10).join(details))}",
+    ]
+    if url:
+        lines.append(f"URL:{url}")
+    lines.extend([
+        "BEGIN:VALARM",
+        "ACTION:DISPLAY",
+        "TRIGGER:-P1D",
+        f"DESCRIPTION:{_ics_escape(summary)}",
+        "END:VALARM",
+        "END:VEVENT",
+    ])
+    return lines
+
+
+def build_calendar(rows: list[dict], stamp: str | None = None) -> str:
+    stamp = stamp or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//nunchi-agent//deadlines//KO",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "X-WR-CALNAME:눈치 마감 일정",
+    ]
+    for row in rows:
+        lines.extend(_ics_event(row, stamp))
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(_ics_fold(line) for line in lines) + "\r\n"
+
+
+def _ics_response(rows: list[dict], filename: str) -> Response:
+    return Response(build_calendar(rows), content_type="text/calendar; charset=utf-8", headers={
+        "Content-Disposition": f'attachment; filename="{filename}"',
+        "X-Content-Type-Options": "nosniff",
+    })
+
+
+@app.get("/export.ics")
+def export_ics():
+    postings, events = load_postings(), load_events()
+    rows = [view(r, postings, events) for r in load_runs()]
+    chosen = [row for row in filter_runs(rows, **_filters()) if _ics_eligible(row)]
+    filename = datetime.now().astimezone().strftime("nunchi-deadlines-%Y%m%d-%H%M.ics")
+    return _ics_response(chosen, filename)
+
+
+@app.get("/d/<run_key>/calendar.ics")
+def calendar_ics(run_key: str):
+    run = _stored_run(run_key)
+    row = view(run, load_postings(), load_events())
+    if _deadline_date(row) is None:
+        abort(404)
+    return _ics_response([row], f"nunchi-{run_key}.ics")
 
 
 @app.get("/trace/<run_key>")

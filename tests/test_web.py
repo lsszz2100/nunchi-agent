@@ -162,6 +162,102 @@ def test_csv_cell(client, prefix):
     assert row[-1] == '가 나, "다" 라'
 
 
+def unfold(text):
+    return text.replace("\r\n ", "")
+
+
+def test_ics_export(client):
+    response = client.get("/export.ics")
+    assert response.status_code == 200
+    assert response.content_type == "text/calendar; charset=utf-8"
+    assert response.headers["X-Content-Type-Options"] == "nosniff"
+    assert re.fullmatch(r'attachment; filename="nunchi-deadlines-\d{8}-\d{4}\.ics"',
+                        response.headers["Content-Disposition"])
+    text = response.text
+    assert text.startswith("BEGIN:VCALENDAR\r\n") and text.endswith("END:VCALENDAR\r\n")
+    assert text.count("BEGIN:VEVENT") == 1 and text.count("END:VEVENT") == 1
+    flat = unfold(text)
+    for part in ("UID:one@nunchi-agent", "DTSTART;VALUE=DATE:20261231",
+                 "DTEND;VALUE=DATE:20270101", "SUMMARY:[눈치] AI Contest 마감",
+                 "BEGIN:VALARM", "TRIGGER:-P1D"):
+        assert part in flat
+    assert re.search(r"DTSTAMP:\d{8}T\d{6}Z", flat)
+    assert all(len(line.encode("utf-8")) <= 75 for line in text.split("\r\n"))
+
+
+def test_ics_skips_silent_and_past(client):
+    runs = web.load_runs()
+    runs[0]["decision"] = "silent"
+    assert "BEGIN:VEVENT" not in client.get("/export.ics").text
+    runs[0]["decision"] = "act"
+    runs[0]["days_left"] = -1
+    assert "BEGIN:VEVENT" not in client.get("/export.ics").text
+    runs[0]["days_left"] = 0
+    assert "BEGIN:VEVENT" in client.get("/export.ics").text
+
+
+def test_ics_uses_deadline_change(client):
+    web.load_runs()[0]["change"] = {"field": "apply_end", "from": "2026-12-31", "to": "2027-01-09"}
+    flat = unfold(client.get("/d/one/calendar.ics").text)
+    assert "DTSTART;VALUE=DATE:20270109" in flat and "DTEND;VALUE=DATE:20270110" in flat
+    assert "마감: 2027-01-09" in flat
+
+
+def test_ics_invalid_date_skipped(client, monkeypatch):
+    monkeypatch.setattr(web, "load_postings", lambda: {"one": dict(host="Studio", apply_end="2026-02-30")})
+    response = client.get("/export.ics")
+    assert response.status_code == 200 and "BEGIN:VEVENT" not in response.text
+    assert client.get("/d/one/calendar.ics").status_code == 404
+
+
+def test_ics_follows_filters_and_links(client):
+    assert "BEGIN:VEVENT" in client.get("/export.ics?q=ai").text
+    assert "BEGIN:VEVENT" not in client.get("/export.ics?q=nomatch").text
+    assert "/export.ics" in client.get("/").text
+    assert "/d/one/calendar.ics" in client.get("/d/one").text
+    assert "/d/two/calendar.ics" not in client.get("/d/two").text
+
+
+def test_ics_links_keep_filters(dated):
+    page = dated.get("/?decision=watch&q=ai&due=7&sort=title").text
+    assert "/export.ics?decision=watch&amp;q=ai&amp;due=7&amp;sort=title" in page
+
+
+def test_ics_escapes_and_never_injects_lines(client):
+    run = web.load_runs()[0]
+    run["posting_title"] = "AI, Contest; Round\r\nATTENDEE:mailto:x@y.z"
+    run["reason"] = "line1\nline2"
+    text = client.get("/d/one/calendar.ics").text
+    assert not any(line.startswith("ATTENDEE") for line in text.split("\r\n"))
+    flat = unfold(text)
+    assert "SUMMARY:[눈치] AI\\, Contest\\; Round\\nATTENDEE:mailto:x@y.z 마감" in flat
+    assert "이유: line1\\nline2" in flat
+
+
+def test_ics_folds_long_lines_at_75_octets(client):
+    web.load_runs()[0]["posting_title"] = "가" * 80
+    text = client.get("/d/one/calendar.ics").text
+    assert all(len(line.encode("utf-8")) <= 75 for line in text.split("\r\n"))
+    assert "SUMMARY:[눈치] " + "가" * 80 + " 마감" in unfold(text)
+
+
+def test_build_calendar_empty_and_stamp():
+    cal = web.build_calendar([], stamp="20260101T000000Z")
+    assert cal.startswith("BEGIN:VCALENDAR\r\n") and cal.endswith("END:VCALENDAR\r\n")
+    assert "VEVENT" not in cal and "DTSTAMP" not in cal
+
+
+def test_real_records_export_ics():
+    client = web.app.test_client()
+    response = client.get("/export.ics")
+    assert response.status_code == 200
+    flat = unfold(response.text)
+    assert "UID:ev-016@nunchi-agent" in flat
+    assert "DTSTART;VALUE=DATE:20270112" in flat
+    assert "UID:ev-004@nunchi-agent" not in flat  # silent gate -> no calendar entry
+    assert client.get("/d/ev-016/calendar.ics").status_code == 200
+
+
 def test_trace_and_decide(client, monkeypatch):
     calls = []
     def fake_run(cmd, **kwargs):
