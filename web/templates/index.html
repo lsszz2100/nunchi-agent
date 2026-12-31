@@ -40,6 +40,7 @@
     <div class="list-head" style="flex-wrap:wrap;gap:6px">
       <span class="t">사서함 · 표시 {{ runs|length }}건 / 전체 {{ stats.total }}건</span>
       <a href="{{ url_for('export_csv', **filters) }}">CSV 내보내기</a>
+      <a href="{{ url_for('export_json', **filters) }}">JSON 내보내기</a>
       <a href="{{ url_for('export_ics', **filters) }}">마감 캘린더(.ics)</a>
       <form method="get" action="/" style="display:flex;gap:4px;flex-wrap:wrap">
         <select name="decision" aria-label="판단">

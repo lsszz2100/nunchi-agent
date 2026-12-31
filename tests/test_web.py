@@ -162,6 +162,56 @@ def test_csv_cell(client, prefix):
     assert row[-1] == '가 나, "다" 라'
 
 
+def test_json_export_response(client):
+    response = client.get("/export.json")
+    assert response.status_code == 200
+    assert response.content_type == "application/json; charset=utf-8"
+    assert response.headers["X-Content-Type-Options"] == "nosniff"
+    assert re.fullmatch(r'attachment; filename="nunchi-runs-\d{8}-\d{4}\.json"',
+                        response.headers["Content-Disposition"])
+    payload = response.json
+    assert payload["count"] == 3 and payload["total"] == 3
+    assert payload["filters"] == {}
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}", payload["exported_at"])
+    assert [row["run_id"] for row in payload["runs"]] == ["one", "two", "three"]
+    row = payload["runs"][0]
+    assert row["decision"] == "act" and row["decision_label"] == "개입"
+    assert row["eligibility"] == "eligible" and row["eligibility_label"] == "지원 가능"
+    assert row["posting_title"] == "AI Contest" and row["host"] == "Studio"
+    assert row["deadline"] == "2026-12-31" and row["next_action"] == "서류 준비"
+    assert row["approval_status"] == "pending"
+    assert row["quotes_verified"] == 1 and row["quotes_total"] == 1
+
+
+def test_json_filter_sort(dated):
+    payload = dated.get("/export.json?due=7&q=ai&sort=due").json
+    assert payload["count"] == 2 and payload["total"] == 8
+    assert payload["filters"] == {"q": "ai", "due": 7, "sort": "due"}
+    assert [row["run_id"] for row in payload["runs"]] == ["r2", "r0"]
+    assert [row["days_left"] for row in payload["runs"]] == [0, 7]
+
+
+@pytest.mark.parametrize("due", ["abc", "-1", "9999", "366"])
+def test_invalid_filters_json(dated, due):
+    query = f"?due={due}&decision=invalid&sort=invalid"
+    assert dated.get("/export.json" + query).json["runs"] == dated.get("/export.json").json["runs"]
+
+
+def test_json_export_links_keep_filters(dated):
+    page = dated.get("/?decision=watch&q=ai&due=7&sort=title").text
+    assert "/export.json?decision=watch&amp;q=ai&amp;due=7&amp;sort=title" in page
+
+
+def test_real_records_export_json():
+    client = web.app.test_client()
+    payload = client.get("/export.json").json
+    assert payload["count"] == payload["total"] == 21
+    by_id = {row["run_id"]: row for row in payload["runs"]}
+    assert by_id["ev-016"]["deadline"] == "2027-01-12"  # extension replaces the snapshot date
+    assert by_id["ev-004"]["decision_label"] == "침묵"
+
+
+
 def unfold(text):
     return text.replace("\r\n ", "")
 

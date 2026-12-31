@@ -192,6 +192,55 @@ def export_csv():
     })
 
 
+def _export_row(row: dict) -> dict:
+    change = row.get("change") or {}
+    deadline = change.get("to") if change.get("field") == "apply_end" else row["apply_end"]
+    return {
+        "run_id": row["run_id"],
+        "decision": row["decision"],
+        "decision_label": row["label"],
+        "eligibility": row.get("eligibility"),
+        "eligibility_label": row["elig_label"],
+        "posting_id": row.get("posting_id"),
+        "posting_title": row.get("posting_title") or row.get("headline"),
+        "host": row.get("host") or "",
+        "organizer": row.get("organizer") or "",
+        "portal": row.get("portal") or "",
+        "url": row.get("url") or "",
+        "deadline": deadline,
+        "days_left": row.get("days_left"),
+        "next_action": row.get("next_action") or row.get("headline"),
+        "approval_status": (row.get("approval") or {}).get("status"),
+        "profile_id": row.get("profile_id"),
+        "quotes_verified": row.get("quote_ok", 0),
+        "quotes_total": row.get("quote_all", 0),
+        "llm_calls": row.get("llm_calls") or 0,
+        "reason": row.get("reason") or "",
+    }
+
+
+@app.get("/export.json")
+def export_json():
+    postings, events = load_postings(), load_events()
+    all_rows = [view(r, postings, events) for r in load_runs()]
+    filters = _filters()
+    rows = [_export_row(row) for row in filter_runs(all_rows, **filters)]
+    now = datetime.now().astimezone()
+    payload = {
+        "exported_at": now.isoformat(timespec="seconds"),
+        "count": len(rows),
+        "total": len(all_rows),
+        "filters": filters,
+        "runs": rows,
+    }
+    filename = now.strftime("nunchi-runs-%Y%m%d-%H%M.json")
+    return Response(json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+                    content_type="application/json; charset=utf-8", headers={
+        "Content-Disposition": f'attachment; filename="{filename}"',
+        "X-Content-Type-Options": "nosniff",
+    })
+
+
 def dashboard(selected: str | None = None):
     events = load_events()
     postings = load_postings()

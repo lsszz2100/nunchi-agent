@@ -74,7 +74,7 @@ pip install -r requirements.txt
 python -m nunchi.run replay          # 保存された決定21件の要約
 python -m nunchi.evaluate            # 正解セット照合：保存21件 vs 手ラベル（LLM 0回）
 python web/app.py                    # http://127.0.0.1:5057 ダッシュボード
-pytest -q                            # ルール・検証・ダッシュボード・評価のテスト67件
+pytest -q                            # ルール・検証・ダッシュボード・評価のテスト75件
 ```
 
 `data/runs/` に実際の実行記録21件が入っています。キーなしでも画面と記録をそのまま見られます。
@@ -82,6 +82,7 @@ pytest -q                            # ルール・検証・ダッシュボー�
 `GET /?decision=act&q=AI` で判定（`act|watch|hold|silent`）と公募名・機関の検索（大文字小文字を区別しない）を単独または組み合わせて絞り込めます。`/d/<run_key>` の **리포트 내보내기** を押すと `GET /d/<run_key>/report.md` から Markdown レポートをダウンロードできます。
 締切までの日数 `due=N`（0〜365日）で絞り込み、`sort=due|decision|title` で並べ替えた結果を、その順序で `/export.csv` からダウンロードできます。
 CSV リンクの隣の **마감 캘린더(.ics)** を押すと、同じフィルター・順序で、これから迎える締切ごとに終日予定1件ずつを収めた iCalendar ファイル（`GET /export.ics`）をダウンロードできます。沈黙として処理された記録と過ぎた締切は除かれ、締切延長が検出された件は変更後の日付を使い、各予定には前日リマインダーが付きます。個別の記録は `GET /d/<run_key>/calendar.ics` からダウンロードします。
+CSV リンクの隣の **JSON 내보내기** を押すと、同じフィルター・順序の結果を構造化 JSON（`GET /export.json`）でダウンロードできます。`exported_at`・`count`・`total`・適用した `filters` と、記録ごとの `run_id`、`decision` と韓国語ラベル、資格、公告名、主催・主管・ポータル・URL、`deadline`（延長が検出された場合は変更後の日付）、`days_left`、`next_action`、`approval_status`、検証済み引用数と全引用数、`llm_calls`、`reason` が入ります。
 
 **成果物** — [10ページ説明書](docs/눈치_설명서_10p.pdf) · [3分デモ映像（2:29）](docs/눈치_시연영상_3분.mp4) · [品質ゲート点検表](docs/QA.md)
 
