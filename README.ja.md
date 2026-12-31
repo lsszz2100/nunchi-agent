@@ -7,6 +7,9 @@
 **2026 LangChain Personal Agent Hackathon 出品作** · LangChain `deepagents` ベース
 
 [![CI](https://github.com/lsszz2100/nunchi-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/lsszz2100/nunchi-agent/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-3776ab.svg)](https://github.com/lsszz2100/nunchi-agent/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/lsszz2100/nunchi-agent?style=social)](https://github.com/lsszz2100/nunchi-agent/stargazers)
 
 ---
 
@@ -180,3 +183,7 @@ tests/          ルールエンジン · 検証 · ダッシュボード · 評�
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nunchi-agent?utm_medium=integration&utm_source=button&utm_campaign=nunchi-agent)
 
 Railway テンプレートは Flask ダッシュボードと保存済み実行記録21件を一緒に配信します。キーなしで閲覧でき、新しいエージェントのバッチを回すときだけ `GEMINI_API_KEY`（または `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`）を入れればよいです。詳しい手順：[docs/RAILWAY.md](docs/RAILWAY.md)。
+
+---
+
+⭐ Nunchi が役に立ったら **[リポジトリにスターを付けてください](https://github.com/lsszz2100/nunchi-agent/stargazers)**。他の人が見つけやすくなります。バグやアイデアは [Issues](https://github.com/lsszz2100/nunchi-agent/issues) へ。

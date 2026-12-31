@@ -7,6 +7,9 @@
 **2026 LangChain Personal Agent Hackathon 参赛作品** · 基于 LangChain `deepagents`
 
 [![CI](https://github.com/lsszz2100/nunchi-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/lsszz2100/nunchi-agent/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-3776ab.svg)](https://github.com/lsszz2100/nunchi-agent/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/lsszz2100/nunchi-agent?style=social)](https://github.com/lsszz2100/nunchi-agent/stargazers)
 
 ---
 
@@ -180,3 +183,7 @@ tests/          规则引擎、校验、仪表盘与评估测试
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nunchi-agent?utm_medium=integration&utm_source=button&utm_campaign=nunchi-agent)
 
 Railway 模板会把 Flask 仪表盘和 21 条存储运行记录一起部署。不用 key 就能浏览，只有要运行新的智能体批次时才需要填入 `GEMINI_API_KEY`（或 `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`）。详细步骤：[docs/RAILWAY.md](docs/RAILWAY.md)。
+
+---
+
+⭐ 如果 Nunchi 对你有用，请 **[给仓库点个 Star](https://github.com/lsszz2100/nunchi-agent/stargazers)**，帮助更多人发现它。问题和建议欢迎提到 [Issues](https://github.com/lsszz2100/nunchi-agent/issues)。

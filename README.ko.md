@@ -7,6 +7,9 @@
 **2026 LangChain Personal Agent Hackathon 출품작** · LangChain `deepagents` 기반
 
 [![CI](https://github.com/lsszz2100/nunchi-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/lsszz2100/nunchi-agent/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-3776ab.svg)](https://github.com/lsszz2100/nunchi-agent/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/lsszz2100/nunchi-agent?style=social)](https://github.com/lsszz2100/nunchi-agent/stargazers)
 
 ---
 
@@ -196,3 +199,7 @@ tests/          규칙 엔진 · 검증 · 대시보드 · 평가 테스트
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nunchi-agent?utm_medium=integration&utm_source=button&utm_campaign=nunchi-agent)
 
 Railway 템플릿은 Flask 대시보드와 저장된 실행 기록 21건을 함께 배포합니다. 키 없이 바로 볼 수 있고, 새 에이전트 배치를 돌릴 때만 `GEMINI_API_KEY`(또는 `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`)를 넣으면 됩니다. 자세한 절차: [docs/RAILWAY.md](docs/RAILWAY.md)
+
+---
+
+⭐ 눈치가 도움이 되었다면 **[저장소에 별을 눌러 주세요](https://github.com/lsszz2100/nunchi-agent/stargazers)** — 다른 사람이 찾는 데 도움이 됩니다. 버그와 아이디어는 [Issues](https://github.com/lsszz2100/nunchi-agent/issues)로 남겨 주세요.

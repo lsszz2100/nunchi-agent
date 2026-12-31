@@ -7,6 +7,9 @@
 **Entry for the 2026 LangChain Personal Agent Hackathon** · built on LangChain `deepagents`
 
 [![CI](https://github.com/lsszz2100/nunchi-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/lsszz2100/nunchi-agent/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-3776ab.svg)](https://github.com/lsszz2100/nunchi-agent/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/lsszz2100/nunchi-agent?style=social)](https://github.com/lsszz2100/nunchi-agent/stargazers)
 
 ---
 
@@ -180,3 +183,7 @@ tests/          rule engine, verification, dashboard and evaluation tests
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nunchi-agent?utm_medium=integration&utm_source=button&utm_campaign=nunchi-agent)
 
 The Railway template ships the Flask dashboard together with the 21 stored run records — no API key is needed to browse. Add `GEMINI_API_KEY` (or `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`) only if you want to run new agent batches. Step-by-step guide: [docs/RAILWAY.md](docs/RAILWAY.md).
+
+---
+
+⭐ If Nunchi is useful to you, please **[star the repository](https://github.com/lsszz2100/nunchi-agent/stargazers)** — it helps others find it. Bugs and ideas are welcome in [Issues](https://github.com/lsszz2100/nunchi-agent/issues).
